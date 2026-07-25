@@ -1,0 +1,7 @@
+/* Única entrada de CSS de la app. Orden intencional:
+ * 1. HeroUI (que a su vez importa Tailwind v4 y declara sus tokens en @layer).
+ * 2. El módulo de tema, que remapea esos tokens a la paleta de la finca.
+ * 3. La base global de la página. */
+@import "@heroui/styles";
+@import "./styles/theme.css";
+@import "./styles/globals.css";
