@@ -84,8 +84,10 @@ en `App.tsx` (no dentro de esta página). `@core/components/Reveal` para la apar
 - **`Reveal` observa su propio nodo.** La versión original hacía `querySelectorAll('.reveal')`
   global y tenía que re-observar en cada cambio de filtro; acá cada instancia se auto-observa al
   montarse, y el observer se `disconnect()`ea en el cleanup.
-- **Los assets se sirven desde `public/`** por URL absoluta (`/media/...`, `/assets/...`): son
-  pesados —5 videos— y no necesitan hashing del bundler.
+- **Los assets se sirven desde `public/`** por URL absoluta: son pesados —5 videos— y no necesitan
+  hashing del bundler. Las rutas se arman con `MEDIA_DIR` / `ASSETS_DIR` de
+  `@core/constants/assets`, que prefijan el `base` de Vite — el deploy vive en el subpath
+  `/minifinca_tuluz/` de GitHub Pages y una ruta escrita a mano como `/media/...` daría 404 ahí.
 - **Filtro client-side autorizado:** dataset estático de 10 items en memoria, sin backend.
 
 ## Edge cases

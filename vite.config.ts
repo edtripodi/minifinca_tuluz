@@ -7,6 +7,8 @@ import { defineConfig } from "vite";
 const resolveSrc = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 
 export default defineConfig({
+  // GitHub Pages project site: https://edtripodi.github.io/minifinca_tuluz/
+  base: "/minifinca_tuluz/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

@@ -1,6 +1,5 @@
+import { ASSETS_DIR, MEDIA_DIR } from "@core/constants/assets";
 import type { GaleriaItem } from "@core/types/Galeria";
-
-const MEDIA_DIR = "/media/";
 
 /** Los nombres de archivo llevan espacios y paréntesis: van codificados como URL. */
 export const GALERIA_ITEMS: ReadonlyArray<GaleriaItem> = [
@@ -58,7 +57,7 @@ export const GALERIA_ITEMS: ReadonlyArray<GaleriaItem> = [
     id: "video-silkie-parque",
     kind: "video",
     src: `${MEDIA_DIR}WhatsApp%20Video%202026-07-22%20at%2018.23.50.mp4`,
-    poster: "/assets/poster-video-1.jpg",
+    poster: `${ASSETS_DIR}poster-video-1.jpg`,
     name: "Silkie al sol",
     alias: "Video · el parque a la mañana",
     tags: ["Suelta en el parque", "Sol de la mañana"],
@@ -69,7 +68,7 @@ export const GALERIA_ITEMS: ReadonlyArray<GaleriaItem> = [
     id: "video-barbuditos",
     kind: "video",
     src: `${MEDIA_DIR}WhatsApp%20Video%202026-07-22%20at%2018.23.52.mp4`,
-    poster: "/assets/poster-video-2.jpg",
+    poster: `${ASSETS_DIR}poster-video-2.jpg`,
     name: "Los Barbuditos picoteando",
     alias: "Video · hora de la merienda",
     tags: ["Mille fleur", "En grupo"],
@@ -80,7 +79,7 @@ export const GALERIA_ITEMS: ReadonlyArray<GaleriaItem> = [
     id: "video-silkie-blanca",
     kind: "video",
     src: `${MEDIA_DIR}WhatsApp%20Video%202026-07-22%20at%2018.24.30.mp4`,
-    poster: "/assets/poster-video-3.jpg",
+    poster: `${ASSETS_DIR}poster-video-3.jpg`,
     name: "Silkie Blanca",
     alias: "Video · retrato",
     tags: ["Blanca", "Pura pelusa"],
@@ -91,7 +90,7 @@ export const GALERIA_ITEMS: ReadonlyArray<GaleriaItem> = [
     id: "video-gallinero",
     kind: "video",
     src: `${MEDIA_DIR}WhatsApp%20Video%202026-07-22%20at%2018.24.30%20%281%29.mp4`,
-    poster: "/assets/poster-video-4.jpg",
+    poster: `${ASSETS_DIR}poster-video-4.jpg`,
     name: "La familia completa",
     alias: "Video · recorrida por el gallinero",
     tags: ["Todas las razas", "Cama de paja"],
@@ -102,7 +101,7 @@ export const GALERIA_ITEMS: ReadonlyArray<GaleriaItem> = [
     id: "video-paduana",
     kind: "video",
     src: `${MEDIA_DIR}WhatsApp%20Video%202026-07-22%20at%2018.24.30%20%282%29.mp4`,
-    poster: "/assets/poster-video-5.jpg",
+    poster: `${ASSETS_DIR}poster-video-5.jpg`,
     name: "Paduana crema",
     alias: "Video · de cerca",
     tags: ["Copete", "Detalle de plumas"],

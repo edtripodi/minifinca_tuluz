@@ -3,6 +3,7 @@ import { Button, cn } from "@heroui/react";
 import { ChipTuluz, type TonoTuluz } from "@core/components/ChipTuluz";
 import { Icon } from "@core/components/Icon";
 import { Reveal } from "@core/components/Reveal";
+import { LOGO_SRC } from "@core/constants/assets";
 import { SECTIONS } from "@core/constants/sections";
 import { GALERIA_ITEMS } from "@data/galeria";
 import { Eyebrow } from "./Eyebrow";
@@ -88,7 +89,7 @@ export const HeroSection = () => (
             "-top-4 -left-2.5 size-18 animate-tuluz-float md:-top-6.5 md:left-[4%] md:size-24",
           )}
           height={96}
-          src="/assets/logo.png"
+          src={LOGO_SRC}
           width={96}
         />
         <img

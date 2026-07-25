@@ -1,6 +1,7 @@
 import { cn } from "@heroui/react";
 
 import { Icon, type IconName } from "@core/components/Icon";
+import { LOGO_SRC } from "@core/constants/assets";
 import { SECTIONS } from "@core/constants/sections";
 import { REDES } from "@data/redes";
 
@@ -51,7 +52,7 @@ export const Footer = () => (
             alt="Logo de Mini Finca Tu Luz"
             className="size-19 rounded-full border-[3px] border-tuluz-footer-fg/25 shadow-tuluz-md"
             height={76}
-            src="/assets/logo.png"
+            src={LOGO_SRC}
             width={76}
           />
           <p className="mt-4.5 font-display text-3xl">Mini Finca &quot;Tu Luz&quot;</p>

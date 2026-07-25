@@ -2,6 +2,7 @@ import { Button, Link, buttonVariants, cn } from "@heroui/react";
 import { useEffect, useState } from "react";
 
 import { Icon } from "@core/components/Icon";
+import { LOGO_SRC } from "@core/constants/assets";
 import { NAV_LINKS, SECTIONS } from "@core/constants/sections";
 import { REDES } from "@data/redes";
 
@@ -76,7 +77,7 @@ export const Navbar = () => {
                 "group-hover:rotate-[-8deg] group-hover:scale-[1.08]",
               )}
               height={44}
-              src="/assets/logo.png"
+              src={LOGO_SRC}
               width={44}
             />
             <span className="flex flex-col leading-none">
