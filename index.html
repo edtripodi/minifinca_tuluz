@@ -1,53 +1,2072 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <title>Mini Finca "Tu Luz" — Gallinas que buscan familia</title>
-    <meta
-      name="description"
-      content="Mini Finca Tu Luz: criadero familiar de gallinas de razas exóticas (Silkies, Nagazakis rizados, Holandesas, Paduanas y Barbuditos de Bélgica). No vendemos gallinas: les buscamos familia."
-    />
-    <meta name="theme-color" content="#f9a8d4" />
-    <meta name="author" content="Mini Finca Tu Luz" />
+  <title>Mini Finca "Tu Luz" — Gallinas que buscan familia</title>
+  <meta name="description" content="Mini Finca Tu Luz: criadero familiar de gallinas de razas exóticas (Silkies, Nagazakis rizados, Holandesas, Paduanas y Barbuditos de Bélgica). No vendemos gallinas: les buscamos familia." />
+  <meta name="theme-color" content="#f9a8d4" />
+  <meta name="author" content="Mini Finca Tu Luz" />
 
-    <!-- Favicon + logo, generados a partir de /assets/logo_tuluz.jpg -->
-    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <!-- ============================================================
+       FAVICON + LOGO
+       Generados a partir de /assets/logo_tuluz.jpg en los tamaños y
+       formatos que pide cada plataforma:
+         · favicon.ico        -> multi-resolución 16/32/48 (navegadores)
+         · favicon-16/32.png  -> pestañas en pantallas modernas
+         · apple-touch-icon   -> 180x180, iOS "agregar a inicio"
+         · logo.png           -> 512x512, se usa dentro de la página
+       ============================================================ -->
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
-    <!-- Open Graph (previews al compartir el link por WhatsApp / redes).
-         Los crawlers no resuelven rutas relativas: van absolutas al deploy. -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://edtripodi.github.io/minifinca_tuluz/" />
-    <meta property="og:title" content='Mini Finca "Tu Luz"' />
-    <meta
-      property="og:description"
-      content="Gallinas de razas exóticas criadas con amor. No las vendemos: les buscamos familia."
-    />
-    <meta
-      property="og:image"
-      content="https://edtripodi.github.io/minifinca_tuluz/assets/logo.png"
-    />
-  </head>
+  <!-- Open Graph (previews al compartir el link por WhatsApp / redes) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content='Mini Finca "Tu Luz"' />
+  <meta property="og:description" content="Gallinas de razas exóticas criadas con amor. No las vendemos: les buscamos familia." />
+  <meta property="og:image" content="assets/logo.png" />
 
-  <body>
-    <div id="root"></div>
+  <style>
+    /* ==========================================================
+       0. RESET MÍNIMO
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body, h1, h2, h3, h4, p, figure, blockquote, ul, ol { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    img, video { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
 
-    <noscript>
-      <div style="max-width: 640px; margin: 60px auto; padding: 24px; text-align: center">
-        <h1>Mini Finca "Tu Luz"</h1>
-        <p>
-          Esta página necesita JavaScript activado para mostrar la galería. Podés escribirnos igual
-          por
-          <a href="https://www.instagram.com/minifinca_tuluz/">Instagram</a> o
-          <a href="https://www.facebook.com/profile.php?id=100063607417883">Facebook</a>.
-        </p>
-      </div>
-    </noscript>
+    /* ==========================================================
+       1. DESIGN TOKENS
+       Paleta pedida: rosa + violeta + blanco + amarillo,
+       con rojo/coral como color de ACENTO (el corazón del logo).
+       ========================================================== */
+    :root {
+      /* --- Color --- */
+      --rosa-50:  #fff5fa;
+      --rosa-100: #ffe4f1;
+      --rosa-200: #fbcfe8;
+      --rosa-400: #f472b6;
+      --rosa-500: #ec4899;
+      --rosa-600: #db2777;
 
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+      --violeta-50:  #f6f3ff;
+      --violeta-100: #ede9fe;
+      --violeta-300: #c4b5fd;
+      --violeta-500: #8b5cf6;
+      --violeta-600: #7c3aed;
+      --violeta-900: #3b2a5e;
+
+      --amarillo-100: #fef6d6;
+      --amarillo-300: #fde047;
+      --amarillo-400: #facc15;
+      --amarillo-600: #d69e00;
+
+      --rojo-400: #fb7185;   /* acento suave  */
+      --rojo-500: #ef4444;   /* acento fuerte */
+      --rojo-600: #e11d48;   /* acento hover  */
+
+      --blanco:   #ffffff;
+      --tinta:    #2e2340;   /* violeta casi negro: texto principal */
+      --tinta-60: #6b6178;   /* texto secundario */
+      --linea:    rgba(139, 92, 246, .14);
+
+      /* --- Radios (bordes redondeados) --- */
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 26px;
+      --r-xl: 34px;
+      --r-full: 999px;
+
+      /* --- Sombras suaves, teñidas de violeta/rosa --- */
+      --sh-xs: 0 1px 2px rgba(46, 35, 64, .06);
+      --sh-sm: 0 4px 14px -6px rgba(124, 58, 237, .22);
+      --sh-md: 0 12px 30px -12px rgba(124, 58, 237, .30);
+      --sh-lg: 0 26px 60px -22px rgba(124, 58, 237, .38);
+      --sh-rosa: 0 16px 34px -14px rgba(236, 72, 153, .55);
+
+      /* --- Tipografía (sin dependencias externas) --- */
+      --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      /* --- Layout --- */
+      --nav-h: 74px;
+      --max-w: 1180px;
+
+      /* --- Curvas de animación --- */
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
+      --ease-soft: cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* ==========================================================
+       2. BASE
+       ========================================================== */
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--tinta);
+      background-color: var(--blanco);
+      line-height: 1.65;
+      overflow-x: hidden;
+      /* Manchas de color muy suaves de fondo: rosa, violeta y amarillo */
+      background-image:
+        radial-gradient(760px 520px at 88% -8%,  rgba(236, 72, 153, .16), transparent 62%),
+        radial-gradient(700px 520px at -12% 14%, rgba(139, 92, 246, .16), transparent 60%),
+        radial-gradient(620px 460px at 60% 108%, rgba(250, 204, 21, .16), transparent 62%);
+      background-attachment: fixed;
+    }
+
+    ::selection { background: var(--rosa-200); color: var(--tinta); }
+
+    /* Foco visible y accesible en todo lo interactivo */
+    :focus-visible {
+      outline: 3px solid var(--violeta-500);
+      outline-offset: 3px;
+      border-radius: var(--r-sm);
+    }
+
+    /* ==========================================================
+       3. UTILIDADES DE LAYOUT
+       ========================================================== */
+    .container { width: 100%; max-width: var(--max-w); margin-inline: auto; padding-inline: 22px; }
+
+    .section { padding: 92px 0; scroll-margin-top: calc(var(--nav-h) + 12px); }
+
+    .section__head { max-width: 640px; margin: 0 auto 52px; text-align: center; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--violeta-600);
+      background: var(--violeta-100);
+      border: 1px solid rgba(139, 92, 246, .18);
+      padding: 7px 15px; border-radius: var(--r-full);
+      margin-bottom: 18px;
+    }
+
+    .title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -.015em;
+      font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem);
+    }
+
+    .lead { color: var(--tinta-60); font-size: 1.06rem; margin-top: 16px; }
+
+    /* Degradé rosa -> violeta para palabras destacadas */
+    .grad {
+      background: linear-gradient(100deg, var(--rosa-500) 0%, var(--violeta-600) 55%, var(--rosa-400) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Aparición al hacer scroll (la activa un IntersectionObserver) */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ==========================================================
+       4. COMPONENTES "HeroUI"
+       Réplica de las clases visuales de HeroUI: Button, Chip,
+       Card, Divider, Tabs y Modal.
+       ========================================================== */
+
+    /* ---- Button ---------------------------------------------- */
+    .hui-btn {
+      --btn-bg: var(--violeta-600);
+      --btn-fg: #fff;
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 26px; height: 48px;
+      border: none; border-radius: var(--r-full);
+      background: var(--btn-bg); color: var(--btn-fg);
+      font-weight: 650; font-size: .96rem; letter-spacing: .01em;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--sh-sm);
+      transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out),
+                  background-color .25s var(--ease-soft), color .25s var(--ease-soft),
+                  filter .25s var(--ease-soft);
+    }
+    .hui-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: var(--sh-md); filter: saturate(1.1); }
+    .hui-btn:active { transform: translateY(-1px) scale(.99); }
+
+    /* Brillo que barre el botón al pasar el cursor */
+    .hui-btn::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.42) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform .75s var(--ease-out);
+      pointer-events: none;
+    }
+    .hui-btn:hover::after { transform: translateX(120%); }
+
+    .hui-btn--sm { height: 38px; padding: 0 18px; font-size: .86rem; }
+    .hui-btn--lg { height: 56px; padding: 0 34px; font-size: 1.03rem; }
+
+    /* Colores */
+    .hui-btn--primary   { --btn-bg: linear-gradient(100deg, var(--rosa-500), var(--violeta-600)); box-shadow: var(--sh-rosa); }
+    .hui-btn--secondary { --btn-bg: var(--violeta-600); }
+    .hui-btn--warning   { --btn-bg: var(--amarillo-400); --btn-fg: #4a3600; }
+    .hui-btn--danger    { --btn-bg: var(--rojo-600); }
+
+    /* Variante bordered */
+    .hui-btn--bordered {
+      background: transparent; box-shadow: none;
+      border: 2px solid var(--violeta-300); color: var(--violeta-600);
+    }
+    .hui-btn--bordered:hover { background: var(--violeta-50); border-color: var(--violeta-500); box-shadow: var(--sh-sm); }
+    .hui-btn--bordered.hui-btn--danger { border-color: var(--rojo-400); color: var(--rojo-600); }
+    .hui-btn--bordered.hui-btn--danger:hover { background: #fff1f3; }
+
+    /* Variante light (fantasma) */
+    .hui-btn--light { background: transparent; color: var(--tinta); box-shadow: none; }
+    .hui-btn--light:hover { background: rgba(139, 92, 246, .10); box-shadow: none; transform: translateY(-2px); }
+
+    /* Variante flat (fondo tenue) */
+    .hui-btn--flat { background: var(--rosa-100); color: var(--rosa-600); box-shadow: none; }
+    .hui-btn--flat:hover { background: var(--rosa-200); box-shadow: var(--sh-sm); }
+
+    .hui-btn__icon { display: inline-flex; }
+
+    /* ---- Chip ------------------------------------------------ */
+    .hui-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px;
+      font-size: .78rem; font-weight: 600; line-height: 1.5;
+      border-radius: var(--r-full);
+      background: var(--violeta-100); color: var(--violeta-600);
+      border: 1px solid transparent;
+      transition: transform .2s var(--ease-out), background-color .2s var(--ease-soft);
+    }
+    .hui-chip:hover { transform: translateY(-2px); }
+    .hui-chip--rosa     { background: var(--rosa-100);     color: var(--rosa-600); }
+    .hui-chip--amarillo { background: var(--amarillo-100); color: var(--amarillo-600); }
+    .hui-chip--rojo     { background: #ffe6ea;             color: var(--rojo-600); }
+    .hui-chip--blanco   { background: rgba(255,255,255,.86); color: var(--tinta); border-color: var(--linea); backdrop-filter: blur(6px); }
+
+    /* ---- Card ------------------------------------------------ */
+    .hui-card {
+      position: relative;
+      display: flex; flex-direction: column;
+      background: rgba(255, 255, 255, .82);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--linea);
+      border-radius: var(--r-lg);
+      box-shadow: var(--sh-sm);
+      overflow: hidden;
+      transition: transform .38s var(--ease-out), box-shadow .38s var(--ease-out), border-color .38s var(--ease-soft);
+    }
+    .hui-card--pressable { cursor: pointer; text-align: left; padding: 0; font: inherit; color: inherit; border-width: 1px; width: 100%; }
+    .hui-card--hover:hover,
+    .hui-card--pressable:hover { transform: translateY(-10px); box-shadow: var(--sh-lg); border-color: var(--rosa-200); }
+    .hui-card--pressable:active { transform: translateY(-4px); }
+    .hui-card__body { padding: 20px 22px 8px; }
+    .hui-card__footer { padding: 12px 22px 22px; margin-top: auto; }
+
+    /* ---- Divider --------------------------------------------- */
+    .hui-divider { height: 1px; border: 0; background: var(--linea); margin: 0; }
+
+    /* ---- Tabs ------------------------------------------------ */
+    .hui-tabs {
+      display: inline-flex; gap: 6px; padding: 6px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid var(--linea);
+      border-radius: var(--r-full);
+      box-shadow: var(--sh-xs);
+      backdrop-filter: blur(8px);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hui-tabs::-webkit-scrollbar { display: none; }
+    .hui-tab {
+      border: 0; background: transparent; cursor: pointer;
+      padding: 9px 20px; border-radius: var(--r-full);
+      font-size: .92rem; font-weight: 600; color: var(--tinta-60);
+      white-space: nowrap;
+      transition: color .25s var(--ease-soft), background-color .25s var(--ease-soft), transform .25s var(--ease-out);
+    }
+    .hui-tab:hover { color: var(--violeta-600); background: var(--violeta-50); transform: translateY(-1px); }
+    .hui-tab[aria-selected="true"] {
+      color: #fff;
+      background: linear-gradient(100deg, var(--rosa-500), var(--violeta-600));
+      box-shadow: var(--sh-rosa);
+    }
+
+    /* ---- Modal ----------------------------------------------- */
+    .hui-modal {
+      position: fixed; inset: 0; z-index: 90;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .hui-modal__backdrop {
+      position: absolute; inset: 0;
+      background: rgba(46, 35, 64, .58);
+      backdrop-filter: blur(6px);
+      animation: fadeIn .3s var(--ease-soft) both;
+    }
+    .hui-modal__content {
+      position: relative;
+      width: min(980px, 100%);
+      max-height: min(90vh, 900px);
+      display: flex; flex-direction: column;
+      background: var(--blanco);
+      border-radius: var(--r-xl);
+      box-shadow: 0 40px 90px -30px rgba(20, 10, 40, .6);
+      overflow: hidden;
+      animation: modalIn .42s var(--ease-out) both;
+    }
+    /* El diálogo recibe el foco al abrirse; el halo lo llevan los controles de adentro */
+    .hui-modal__content:focus { outline: none; }
+    .hui-modal__close {
+      position: absolute; top: 14px; right: 14px; z-index: 3;
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 0; border-radius: var(--r-full); cursor: pointer;
+      background: rgba(255,255,255,.9); color: var(--tinta);
+      box-shadow: var(--sh-sm);
+      transition: transform .25s var(--ease-out), background-color .25s var(--ease-soft), color .25s var(--ease-soft);
+    }
+    .hui-modal__close:hover { transform: rotate(90deg) scale(1.08); background: var(--rojo-600); color: #fff; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+
+    /* ==========================================================
+       5. NAVBAR
+       ========================================================== */
+    .nav {
+      position: sticky; top: 0; z-index: 60;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(14px) saturate(1.4);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s var(--ease-soft), box-shadow .3s var(--ease-soft), background-color .3s var(--ease-soft);
+    }
+    .nav--scrolled { border-bottom-color: var(--linea); box-shadow: var(--sh-sm); background: rgba(255,255,255,.88); }
+    .nav__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand__logo {
+      width: 44px; height: 44px; border-radius: var(--r-full);
+      object-fit: cover;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--amarillo-300), var(--sh-sm);
+      transition: transform .45s var(--ease-out);
+    }
+    .brand:hover .brand__logo { transform: rotate(-8deg) scale(1.08); }
+    .brand__text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand__top { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--tinta-60); font-weight: 700; }
+    .brand__name { font-family: var(--font-display); font-size: 1.28rem; }
+
+    .nav__links { display: flex; align-items: center; gap: 4px; }
+    .nav__link {
+      position: relative; padding: 9px 15px; border-radius: var(--r-full);
+      font-size: .95rem; font-weight: 550; color: var(--tinta-60);
+      transition: color .25s var(--ease-soft), background-color .25s var(--ease-soft);
+    }
+    .nav__link:hover { color: var(--violeta-600); background: var(--violeta-50); }
+    /* Subrayado animado */
+    .nav__link::after {
+      content: ""; position: absolute; left: 15px; right: 15px; bottom: 4px; height: 2px;
+      border-radius: 2px; background: linear-gradient(90deg, var(--rosa-500), var(--violeta-600));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s var(--ease-out);
+    }
+    .nav__link:hover::after { transform: scaleX(1); }
+
+    .nav__burger {
+      display: none;
+      width: 44px; height: 44px; border: 1px solid var(--linea); border-radius: var(--r-md);
+      background: #fff; cursor: pointer; place-items: center;
+      transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
+    }
+    .nav__burger:hover { transform: translateY(-2px); box-shadow: var(--sh-sm); }
+
+    .nav__mobile {
+      position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 59;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--linea);
+      box-shadow: var(--sh-md);
+      padding: 14px 22px 22px;
+      display: flex; flex-direction: column; gap: 4px;
+      animation: slideDown .3s var(--ease-out) both;
+    }
+    .nav__mobile a { padding: 13px 16px; border-radius: var(--r-md); font-weight: 600; }
+    .nav__mobile a:hover { background: var(--violeta-50); color: var(--violeta-600); }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+
+    /* ==========================================================
+       6. HERO
+       ========================================================== */
+    .hero { position: relative; padding: 74px 0 96px; overflow: hidden; }
+    .hero__grid {
+      display: grid; grid-template-columns: 1.05fr .95fr;
+      gap: 60px; align-items: center;
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 1.6rem + 4.4vw, 4.6rem);
+      line-height: 1.04; letter-spacing: -.02em;
+      margin: 6px 0 0;
+    }
+    .hero__title small { display: block; font-size: .34em; letter-spacing: .3em; text-transform: uppercase; color: var(--tinta-60); font-family: var(--font-body); font-weight: 700; margin-bottom: 10px; }
+    .hero__claim { font-size: 1.16rem; color: var(--tinta-60); margin-top: 22px; max-width: 30rem; }
+    .hero__claim strong { color: var(--tinta); font-weight: 650; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .hero__chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 30px; }
+
+    /* Collage de fotos del hero */
+    .hero__art { position: relative; }
+    .hero__photo {
+      position: relative; z-index: 2;
+      width: 86%; margin-left: auto;   /* deja lugar a la izquierda para la 2ª foto */
+      aspect-ratio: 4 / 4.4;
+      object-fit: cover;
+      border-radius: var(--r-xl);
+      border: 8px solid #fff;
+      box-shadow: var(--sh-lg);
+      animation: floatY 7s ease-in-out infinite;
+    }
+    .hero__photo--back {
+      position: absolute; z-index: 1;
+      width: 44%; aspect-ratio: 3/4;
+      left: 0; bottom: -44px;
+      border-radius: var(--r-lg);
+      border: 7px solid #fff;
+      box-shadow: var(--sh-md);
+      animation: floatY 7s ease-in-out 1.1s infinite;
+    }
+    .hero__seal {
+      position: absolute; z-index: 3; top: -26px; left: 4%;
+      width: 96px; height: 96px; border-radius: var(--r-full);
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: var(--sh-md);
+      animation: floatY 6s ease-in-out .5s infinite;
+    }
+    /* Burbujas decorativas de color */
+    .hero__blob { position: absolute; border-radius: 50%; filter: blur(46px); z-index: 0; pointer-events: none; }
+    .hero__blob--1 { width: 320px; height: 320px; background: rgba(236,72,153,.36); top: -60px; right: 4%; animation: floatY 11s ease-in-out infinite; }
+    .hero__blob--2 { width: 260px; height: 260px; background: rgba(250,204,21,.34); bottom: -40px; left: 34%; animation: floatY 13s ease-in-out 1s infinite reverse; }
+
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+    /* ==========================================================
+       7. FRANJA DE VALORES
+       ========================================================== */
+    .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .value { padding: 30px 26px; text-align: left; }
+    .value__icon {
+      width: 54px; height: 54px; border-radius: var(--r-md);
+      display: grid; place-items: center; margin-bottom: 16px;
+      background: linear-gradient(140deg, var(--rosa-100), var(--violeta-100));
+      color: var(--violeta-600);
+      transition: transform .4s var(--ease-out), background .4s var(--ease-soft), color .4s var(--ease-soft);
+    }
+    .hui-card--hover:hover .value__icon {
+      transform: rotate(-8deg) scale(1.1);
+      background: linear-gradient(140deg, var(--rosa-500), var(--violeta-600));
+      color: #fff;
+    }
+    .value h3 { font-family: var(--font-display); font-size: 1.32rem; font-weight: 400; margin-bottom: 8px; }
+    .value p { color: var(--tinta-60); font-size: .97rem; }
+
+    /* ==========================================================
+       8. SOBRE MÍ
+       ========================================================== */
+    .about__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 62px; align-items: center; }
+    .about__figure { position: relative; }
+    .about__img {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+      border-radius: var(--r-xl);
+      border: 8px solid #fff;
+      box-shadow: var(--sh-lg);
+      transition: transform .5s var(--ease-out);
+    }
+    .about__figure:hover .about__img { transform: scale(1.02) rotate(-1deg); }
+    .about__badge {
+      position: absolute; right: -14px; bottom: -18px;
+      display: flex; align-items: center; gap: 10px;
+      background: #fff; padding: 12px 18px; border-radius: var(--r-full);
+      box-shadow: var(--sh-md); border: 1px solid var(--linea);
+      font-size: .86rem; font-weight: 650;
+    }
+    .about__badge span { color: var(--rojo-600); font-size: 1.15rem; line-height: 1; }
+    .about p + p { margin-top: 16px; }
+    .about__text { color: var(--tinta-60); font-size: 1.05rem; }
+    .about__quote {
+      margin-top: 26px; padding: 20px 24px;
+      border-left: 4px solid var(--rosa-400);
+      background: linear-gradient(100deg, var(--rosa-50), transparent);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      font-family: var(--font-display); font-size: 1.22rem; line-height: 1.5;
+    }
+    .about__sign { margin-top: 24px; font-family: var(--font-display); font-size: 1.5rem; color: var(--violeta-600); }
+    .about__sign small { display: block; font-family: var(--font-body); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-60); font-weight: 700; }
+
+    /* ==========================================================
+       9. GALERÍA
+       ========================================================== */
+    .gallery__filters { display: flex; justify-content: center; margin-bottom: 42px; }
+
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+      gap: 26px;
+    }
+
+    .g-card__media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--violeta-100); }
+    .g-card__img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .7s var(--ease-out), filter .5s var(--ease-soft);
+    }
+    .hui-card--pressable:hover .g-card__img { transform: scale(1.09); filter: saturate(1.12); }
+
+    /* Velo degradado inferior para que se lean los chips */
+    .g-card__veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(46,35,64,.55) 0%, rgba(46,35,64,.08) 42%, transparent 70%);
+      opacity: .85; transition: opacity .4s var(--ease-soft);
+    }
+    .hui-card--pressable:hover .g-card__veil { opacity: 1; }
+
+    .g-card__tag { position: absolute; top: 12px; left: 12px; z-index: 2; }
+    .g-card__zoom {
+      position: absolute; right: 12px; bottom: 12px; z-index: 2;
+      width: 42px; height: 42px; border-radius: var(--r-full);
+      display: grid; place-items: center;
+      background: rgba(255,255,255,.92); color: var(--violeta-600);
+      box-shadow: var(--sh-sm);
+      opacity: 0; transform: translateY(10px) scale(.9);
+      transition: opacity .35s var(--ease-out), transform .35s var(--ease-out), background-color .3s var(--ease-soft), color .3s var(--ease-soft);
+    }
+    .hui-card--pressable:hover .g-card__zoom { opacity: 1; transform: none; }
+    .hui-card--pressable:hover .g-card__zoom:hover { background: var(--violeta-600); color: #fff; }
+
+    /* Botón de play sobre los videos */
+    .g-card__play {
+      position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
+      pointer-events: none;
+    }
+    .g-card__play span {
+      width: 62px; height: 62px; border-radius: var(--r-full);
+      display: grid; place-items: center;
+      background: rgba(255,255,255,.9); color: var(--rojo-600);
+      box-shadow: var(--sh-md);
+      transition: transform .4s var(--ease-out), background-color .3s var(--ease-soft), color .3s var(--ease-soft);
+    }
+    .hui-card--pressable:hover .g-card__play span { transform: scale(1.14); background: var(--rojo-600); color: #fff; }
+
+    .g-card__name { font-family: var(--font-display); font-size: 1.34rem; line-height: 1.2; }
+    .g-card__alias { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--violeta-600); font-weight: 700; margin-top: 4px; }
+    .g-card__desc { color: var(--tinta-60); font-size: .94rem; margin-top: 10px; }
+    .g-card__chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* ---- Contenido del lightbox ------------------------------ */
+    .lb { display: grid; grid-template-columns: 1.15fr .85fr; overflow: hidden; min-height: 0; }
+    .lb__media { position: relative; background: #17111f; display: grid; place-items: center; min-height: 0; }
+    .lb__media img, .lb__media video { width: 100%; max-height: min(78vh, 760px); object-fit: contain; }
+    .lb__info { padding: 34px 34px 30px; overflow-y: auto; min-height: 0; }
+    .lb__name { font-family: var(--font-display); font-size: 2rem; line-height: 1.14; margin-top: 8px; }
+    /* padding-right: deja libre la esquina donde vive el botón de cerrar */
+    .lb__alias { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--violeta-600); font-weight: 700; padding-right: 52px; }
+    .lb__desc { color: var(--tinta-60); margin-top: 16px; }
+    .lb__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .lb__nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; }
+    .lb__counter { font-size: .84rem; color: var(--tinta-60); font-weight: 600; }
+
+    /* ==========================================================
+       10. FOOTER
+       ========================================================== */
+    .footer {
+      position: relative; margin-top: 30px;
+      background: linear-gradient(160deg, var(--violeta-900) 0%, #2a1c46 55%, #3d1f3a 100%);
+      color: #f4eefb;
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+      overflow: hidden;
+    }
+    .footer::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(520px 300px at 12% 0%, rgba(236,72,153,.32), transparent 60%),
+        radial-gradient(420px 280px at 88% 20%, rgba(250,204,21,.18), transparent 62%);
+      pointer-events: none;
+    }
+    .footer__inner { position: relative; padding: 66px 0 32px; }
+    .footer__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 46px; align-items: start; }
+    .footer__logo { width: 76px; height: 76px; border-radius: var(--r-full); border: 3px solid rgba(255,255,255,.25); box-shadow: var(--sh-md); }
+    .footer__name { font-family: var(--font-display); font-size: 2rem; margin-top: 18px; }
+    .footer__text { color: rgba(244,238,251,.72); margin-top: 10px; max-width: 34rem; }
+    .footer__socialTitle { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(244,238,251,.6); font-weight: 700; margin-bottom: 16px; }
+    .footer__social { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .social {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 13px 22px 13px 14px;
+      border-radius: var(--r-full);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      font-weight: 600;
+      transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), background .3s var(--ease-soft), border-color .3s var(--ease-soft);
+    }
+    .social__icon { width: 38px; height: 38px; border-radius: var(--r-full); display: grid; place-items: center; background: rgba(255,255,255,.12); transition: background .3s var(--ease-soft), transform .4s var(--ease-out); }
+    .social small { display: block; font-size: .72rem; font-weight: 500; color: rgba(244,238,251,.6); }
+    .social:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -14px rgba(0,0,0,.75); border-color: rgba(255,255,255,.34); }
+    .social--ig:hover { background: linear-gradient(120deg, #f9ce34, #ee2a7b 52%, #6228d7); }
+    .social--ig:hover .social__icon { background: rgba(255,255,255,.22); transform: rotate(-8deg) scale(1.06); }
+    .social--fb:hover { background: #1877f2; }
+    .social--fb:hover .social__icon { background: rgba(255,255,255,.22); transform: rotate(8deg) scale(1.06); }
+
+    .footer__bottom {
+      position: relative;
+      margin-top: 48px; padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.14);
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+      font-size: .86rem; color: rgba(244,238,251,.62);
+    }
+    .footer__heart { color: var(--rojo-400); animation: beat 1.9s var(--ease-soft) infinite; display: inline-block; }
+    @keyframes beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.24); } 28% { transform: scale(1); } 42% { transform: scale(1.18); } }
+
+    /* ==========================================================
+       11. RESPONSIVE — tablet y celular
+       ========================================================== */
+    @media (max-width: 1024px) {
+      .hero__grid { grid-template-columns: 1fr; gap: 54px; }
+      .hero__art { max-width: 460px; margin-inline: auto; }
+      .about__grid { grid-template-columns: 1fr; gap: 46px; }
+      .about__figure { max-width: 420px; }
+      .lb { grid-template-columns: 1fr; }
+      .lb__media img, .lb__media video { max-height: 46vh; }
+      .lb__info { padding: 26px 26px 24px; }
+      .footer__grid { grid-template-columns: 1fr; gap: 34px; }
+    }
+
+    @media (max-width: 860px) {
+      .nav__links { display: none; }         /* se reemplaza por el menú hamburguesa */
+      .nav__burger { display: grid; }
+      .values { grid-template-columns: 1fr; }
+      .section { padding: 68px 0; }
+    }
+
+    @media (max-width: 560px) {
+      :root { --nav-h: 66px; }
+      .container { padding-inline: 16px; }
+      .section { padding: 56px 0; }
+      .hero { padding: 40px 0 66px; }
+      .hero__actions .hui-btn { width: 100%; }
+      .hero__seal { width: 72px; height: 72px; top: -16px; left: -10px; }
+      .hero__photo { border-width: 6px; }
+      .gallery__grid { grid-template-columns: 1fr; gap: 20px; }
+      .about__badge { right: 50%; transform: translateX(50%); bottom: -22px; }
+      .section__head { margin-bottom: 38px; }
+      .hui-modal { padding: 10px; }
+      .hui-modal__content { max-height: 94vh; border-radius: var(--r-lg); }
+      .lb__name { font-size: 1.6rem; }
+      .footer__bottom { justify-content: center; text-align: center; }
+    }
+
+    /* Cuando el visitante pide menos movimiento, apagamos animaciones */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* Bloquea el scroll del fondo mientras hay un modal abierto */
+    body.is-locked { overflow: hidden; }
+
+    .noscript {
+      max-width: 640px; margin: 60px auto; padding: 24px;
+      border: 1px solid var(--linea); border-radius: var(--r-lg); text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Punto de montaje de la app (como el <div id="root"> de una app React) -->
+  <div id="root"></div>
+
+  <noscript>
+    <div class="noscript">
+      <h1>Mini Finca "Tu Luz"</h1>
+      <p>Esta página necesita JavaScript activado para mostrar la galería.
+         Podés escribirnos igual por
+         <a href="https://www.instagram.com/minifinca_tuluz/">Instagram</a> o
+         <a href="https://www.facebook.com/profile.php?id=100063607417883">Facebook</a>.</p>
+    </div>
+  </noscript>
+
+  <script>
+  /* ============================================================================
+   * MINI FINCA "TU LUZ" — app de una sola página
+   * ----------------------------------------------------------------------------
+   * NOTA SOBRE TYPESCRIPT
+   * El requisito es que el archivo funcione al abrirlo directamente en el
+   * navegador, sin dependencias ni paso de build. Como el navegador no ejecuta
+   * TypeScript, el código está tipado con anotaciones JSDoc: es TypeScript
+   * válido para el compilador (`tsc --checkJs --noEmit index.js` lo verifica y
+   * los editores dan autocompletado e inferencia), pero corre tal cual, sin
+   * transpilar. Los tipos se declaran con @typedef y se aplican con @param /
+   * @returns / @type.
+   *
+   * ARQUITECTURA
+   *   1. Runtime tipo React  — VDOM, reconciliación con keys y hooks.
+   *   2. Librería tipo HeroUI — Button, Chip, Card, Divider, Tabs, Modal…
+   *   3. Datos del catálogo   — razas y videos de /media.
+   *   4. Componentes de la página.
+   *   5. Montaje.
+   * ========================================================================== */
+  (function () {
+    'use strict';
+
+    /* ==========================================================================
+     * 1. RUNTIME "REACT" (simulado)
+     * ========================================================================== */
+
+    /**
+     * @typedef {Object} VNode
+     * @property {string|Function} type   Etiqueta HTML o componente función.
+     * @property {Record<string, any>} props
+     * @property {string|number|null} key
+     */
+
+    /**
+     * @typedef {Object} Instance
+     * Nodo del árbol de instancias: espeja el VDOM y guarda el DOM real,
+     * los hooks del componente y sus hijos.
+     * @property {VNode} vnode
+     * @property {Node} dom
+     * @property {Node} parentDom
+     * @property {boolean} [isComponent]
+     * @property {boolean} [isSvg]
+     * @property {Instance[]} [childInstances]
+     * @property {Instance} [child]
+     * @property {any[]} [hooks]
+     * @property {number} [hookIndex]
+     * @property {boolean} [unmounted]
+     */
+
+    var TEXT = '#text';
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+
+    /** Instancia que se está renderizando (permite que los hooks sepan a quién pertenecen). */
+    var currentInstance = null;
+    /** Efectos pendientes de ejecutar después del commit. @type {Function[]} */
+    var effectQueue = [];
+    /** Componentes marcados como "sucios" por un setState. @type {Set<Instance>} */
+    var dirty = new Set();
+    var flushScheduled = false;
+
+    /**
+     * Aplana children y descarta valores no renderizables (null, undefined, booleanos).
+     * @param {any[]} items
+     * @param {any[]} [out]
+     * @returns {any[]}
+     */
+    function flatten(items, out) {
+      out = out || [];
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (Array.isArray(it)) flatten(it, out);
+        else if (it !== null && it !== undefined && typeof it !== 'boolean') out.push(it);
+      }
+      return out;
+    }
+
+    /**
+     * Convierte strings/números en nodos de texto del VDOM.
+     * @param {any} child
+     * @returns {VNode}
+     */
+    function normalize(child) {
+      return (child && typeof child === 'object' && 'type' in child)
+        ? child
+        : { type: TEXT, props: { nodeValue: String(child), children: [] }, key: null };
+    }
+
+    /**
+     * `h` es el equivalente de React.createElement (o del JSX compilado).
+     * @param {string|Function} type
+     * @param {Record<string, any>|null} [props]
+     * @param {...any} children
+     * @returns {VNode}
+     */
+    function h(type, props) {
+      var rest = Array.prototype.slice.call(arguments, 2);
+      var p = props || {};
+      var kids = flatten(rest.length ? rest : (p.children !== undefined ? [p.children] : [])).map(normalize);
+      var merged = {};
+      for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) merged[k] = p[k];
+      merged.children = kids;
+      return { type: type, props: merged, key: p.key !== undefined && p.key !== null ? p.key : null };
+    }
+
+    /**
+     * Sincroniza props del VDOM con el DOM real (atributos, estilos y eventos).
+     * @param {Element} dom
+     * @param {Record<string, any>} oldProps
+     * @param {Record<string, any>} newProps
+     * @param {boolean} isSvg
+     */
+    function applyProps(dom, oldProps, newProps, isSvg) {
+      var key;
+
+      // 1) Quitar lo que ya no está
+      for (key in oldProps) {
+        if (key === 'children' || key === 'key' || key === 'ref') continue;
+        if (key in newProps) continue;
+        if (key.indexOf('on') === 0) {
+          dom.removeEventListener(key.slice(2).toLowerCase(), oldProps[key]);
+        } else if (key === 'style') {
+          dom.setAttribute('style', '');
+        } else {
+          dom.removeAttribute(key === 'className' ? 'class' : key);
+        }
+      }
+
+      // 2) Aplicar lo nuevo / cambiado
+      for (key in newProps) {
+        if (key === 'children' || key === 'key' || key === 'ref') continue;
+        var value = newProps[key];
+        var prev = oldProps[key];
+        if (value === prev) continue;
+
+        if (key.indexOf('on') === 0) {                       // eventos: onClick, onKeyDown…
+          var evt = key.slice(2).toLowerCase();
+          if (prev) dom.removeEventListener(evt, prev);
+          if (value) dom.addEventListener(evt, value);
+        } else if (key === 'style' && value && typeof value === 'object') {
+          var s = /** @type {HTMLElement} */ (dom).style;
+          for (var sk in value) {
+            if (sk.indexOf('--') === 0) s.setProperty(sk, value[sk]);
+            else s[sk] = value[sk];
+          }
+        } else if (key === 'value' || key === 'checked') {    // props del DOM, no atributos
+          dom[key] = value;
+        } else if (value === false || value === null || value === undefined) {
+          dom.removeAttribute(key === 'className' ? 'class' : key);
+        } else {
+          // setAttribute funciona igual en HTML y en SVG mientras el atributo
+          // no lleve prefijo de namespace (que es el caso de toda la página).
+          var attr = key === 'className' ? 'class' : (key === 'htmlFor' ? 'for' : key);
+          dom.setAttribute(attr, value === true ? '' : String(value));
+        }
+      }
+
+      // 3) refs (function o { current })
+      if (newProps.ref) {
+        if (typeof newProps.ref === 'function') newProps.ref(dom);
+        else newProps.ref.current = dom;
+      }
+    }
+
+    /**
+     * Ejecuta la función de un componente registrando sus hooks.
+     * @param {Instance} inst
+     * @returns {VNode}
+     */
+    function renderComponent(inst) {
+      var prev = currentInstance;
+      currentInstance = inst;
+      inst.hookIndex = 0;
+      var out = /** @type {Function} */ (inst.vnode.type)(inst.vnode.props);
+      currentInstance = prev;
+      if (out === null || out === undefined || out === false) out = normalize('');
+      return out;
+    }
+
+    /**
+     * Crea una instancia (y su DOM) a partir de un VNode.
+     * @param {VNode} vnode
+     * @param {Node} parentDom
+     * @param {boolean} [isSvg]
+     * @returns {Instance}
+     */
+    function instantiate(vnode, parentDom, isSvg) {
+      var type = vnode.type, props = vnode.props;
+
+      // --- Componente función ---
+      if (typeof type === 'function') {
+        /** @type {Instance} */
+        var cinst = /** @type {any} */ ({ vnode: vnode, parentDom: parentDom, hooks: [], hookIndex: 0, isComponent: true, isSvg: !!isSvg });
+        var rendered = renderComponent(cinst);
+        cinst.child = instantiate(rendered, parentDom, isSvg);
+        cinst.dom = cinst.child.dom;
+        return cinst;
+      }
+
+      // --- Nodo de texto ---
+      if (type === TEXT) {
+        return /** @type {any} */ ({ vnode: vnode, dom: document.createTextNode(props.nodeValue), parentDom: parentDom, childInstances: [] });
+      }
+
+      // --- Elemento HTML/SVG ---
+      var svg = isSvg || type === 'svg';
+      var dom = svg ? document.createElementNS(SVG_NS, type) : document.createElement(type);
+      applyProps(/** @type {Element} */ (dom), {}, props, svg);
+      var childInstances = props.children.map(function (cv) { return instantiate(cv, dom, svg); });
+      childInstances.forEach(function (ci) { dom.appendChild(ci.dom); });
+      return /** @type {any} */ ({ vnode: vnode, dom: dom, parentDom: parentDom, childInstances: childInstances, isSvg: svg });
+    }
+
+    /**
+     * Desmonta una instancia y corre los cleanups de sus efectos (recursivo).
+     * @param {Instance} inst
+     */
+    function unmount(inst) {
+      if (!inst) return;
+      inst.unmounted = true;
+      if (inst.hooks) {
+        inst.hooks.forEach(function (hk) { if (hk && typeof hk.cleanup === 'function') hk.cleanup(); });
+      }
+      if (inst.child) unmount(inst.child);
+      if (inst.childInstances) inst.childInstances.forEach(unmount);
+    }
+
+    /**
+     * Actualiza una instancia existente del mismo tipo.
+     * @param {Node} parentDom
+     * @param {Instance} inst
+     * @param {VNode} vnode
+     * @returns {Instance}
+     */
+    function patch(parentDom, inst, vnode) {
+      // Componente: se vuelve a ejecutar y se reconcilia lo que devuelve
+      if (typeof vnode.type === 'function') {
+        inst.vnode = vnode;
+        var rendered = renderComponent(inst);
+        inst.child = updateChild(parentDom, inst.child, rendered, inst.isSvg);
+        inst.dom = inst.child.dom;
+        return inst;
+      }
+      // Texto: sólo cambia el contenido si hace falta
+      if (vnode.type === TEXT) {
+        if (inst.vnode.props.nodeValue !== vnode.props.nodeValue) inst.dom.nodeValue = vnode.props.nodeValue;
+        inst.vnode = vnode;
+        return inst;
+      }
+      // Elemento: props + hijos
+      applyProps(/** @type {Element} */ (inst.dom), inst.vnode.props, vnode.props, !!inst.isSvg);
+      inst.childInstances = reconcileChildren(inst, vnode);
+      inst.vnode = vnode;
+      return inst;
+    }
+
+    /**
+     * Crea / actualiza / reemplaza / elimina un hijo según corresponda.
+     * @param {Node} parentDom
+     * @param {Instance|null} inst
+     * @param {VNode|null} vnode
+     * @param {boolean} [isSvg]
+     * @returns {Instance|null}
+     */
+    function updateChild(parentDom, inst, vnode, isSvg) {
+      if (!inst) {
+        var created = instantiate(/** @type {VNode} */ (vnode), parentDom, isSvg);
+        parentDom.appendChild(created.dom);
+        return created;
+      }
+      if (!vnode) {
+        unmount(inst);
+        if (inst.dom.parentNode === parentDom) parentDom.removeChild(inst.dom);
+        return null;
+      }
+      if (inst.vnode.type !== vnode.type) {           // cambió el tipo -> reemplazo completo
+        var fresh = instantiate(vnode, parentDom, isSvg);
+        parentDom.replaceChild(fresh.dom, inst.dom);
+        unmount(inst);
+        return fresh;
+      }
+      return patch(parentDom, inst, vnode);
+    }
+
+    /**
+     * Reconcilia la lista de hijos respetando `key` (evita recrear nodos al
+     * filtrar la galería: los videos no se reinician si su key no cambió).
+     * @param {Instance} inst
+     * @param {VNode} vnode
+     * @returns {Instance[]}
+     */
+    function reconcileChildren(inst, vnode) {
+      var dom = inst.dom;
+      var oldList = inst.childInstances || [];
+      var newVNodes = vnode.props.children;
+
+      var byKey = new Map();
+      var unkeyed = [];
+      oldList.forEach(function (ci) {
+        if (ci.vnode.key !== null) byKey.set(ci.vnode.key, ci);
+        else unkeyed.push(ci);
+      });
+
+      var matched = new Set();
+      var next = [];
+      var u = 0;
+
+      for (var i = 0; i < newVNodes.length; i++) {
+        var nv = newVNodes[i];
+        var old = null;
+        if (nv.key !== null) {
+          old = byKey.get(nv.key) || null;
+          if (old) byKey.delete(nv.key);
+        } else {
+          while (u < unkeyed.length && matched.has(unkeyed[u])) u++;
+          old = unkeyed[u] || null;
+          u++;
+        }
+
+        if (old && old.vnode.type === nv.type) {
+          matched.add(old);
+          next.push(patch(dom, old, nv));
+        } else {
+          next.push(instantiate(nv, dom, inst.isSvg));
+        }
+      }
+
+      // Baja los que ya no aparecen
+      oldList.forEach(function (ci) {
+        if (matched.has(ci)) return;
+        unmount(ci);
+        if (ci.dom.parentNode === dom) dom.removeChild(ci.dom);
+      });
+
+      // Reordena el DOM para que coincida con el orden nuevo
+      next.forEach(function (ci, idx) {
+        var ref = dom.childNodes[idx];
+        if (ref !== ci.dom) dom.insertBefore(ci.dom, ref || null);
+      });
+
+      return next;
+    }
+
+    /** Ejecuta los efectos encolados durante el render. */
+    function flushEffects() {
+      var queue = effectQueue;
+      effectQueue = [];
+      queue.forEach(function (fn) { fn(); });
+    }
+
+    /**
+     * Encola el re-render de un componente (batching por microtask, como React).
+     * @param {Instance} inst
+     */
+    function scheduleUpdate(inst) {
+      dirty.add(inst);
+      if (flushScheduled) return;
+      flushScheduled = true;
+      Promise.resolve().then(function () {
+        flushScheduled = false;
+        var pending = Array.from(dirty);
+        dirty.clear();
+        pending.forEach(function (ci) {
+          if (ci.unmounted) return;
+          var rendered = renderComponent(ci);
+          ci.child = updateChild(ci.parentDom, ci.child, rendered, ci.isSvg);
+          ci.dom = ci.child.dom;
+        });
+        flushEffects();
+      });
+    }
+
+    /* ---- Hooks -------------------------------------------------------------- */
+
+    /**
+     * @template T
+     * @param {T|(() => T)} initial
+     * @returns {[T, (v: T|((prev: T) => T)) => void]}
+     */
+    function useState(initial) {
+      var inst = currentInstance;
+      var i = inst.hookIndex++;
+      if (!(i in inst.hooks)) {
+        inst.hooks[i] = { value: typeof initial === 'function' ? initial() : initial };
+      }
+      var hook = inst.hooks[i];
+      function setState(next) {
+        var v = typeof next === 'function' ? next(hook.value) : next;
+        if (Object.is(v, hook.value)) return;
+        hook.value = v;
+        scheduleUpdate(inst);
+      }
+      return [hook.value, setState];
+    }
+
+    /**
+     * @template T
+     * @param {T} initial
+     * @returns {{current: T}}
+     */
+    function useRef(initial) {
+      var inst = currentInstance;
+      var i = inst.hookIndex++;
+      if (!(i in inst.hooks)) inst.hooks[i] = { value: { current: initial } };
+      return inst.hooks[i].value;
+    }
+
+    /**
+     * @param {any[]|undefined} a
+     * @param {any[]|undefined} b
+     * @returns {boolean} true si cambiaron
+     */
+    function depsChanged(a, b) {
+      if (!a || !b || a.length !== b.length) return true;
+      for (var i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) return true;
+      return false;
+    }
+
+    /**
+     * @template T
+     * @param {() => T} factory
+     * @param {any[]} deps
+     * @returns {T}
+     */
+    function useMemo(factory, deps) {
+      var inst = currentInstance;
+      var i = inst.hookIndex++;
+      var hook = inst.hooks[i];
+      if (!hook || depsChanged(hook.deps, deps)) {
+        hook = { value: factory(), deps: deps };
+        inst.hooks[i] = hook;
+      }
+      return hook.value;
+    }
+
+    /**
+     * Efecto con cleanup, ejecutado después del commit al DOM.
+     * @param {() => (void|(() => void))} effect
+     * @param {any[]} [deps]
+     */
+    function useEffect(effect, deps) {
+      var inst = currentInstance;
+      var i = inst.hookIndex++;
+      var hook = inst.hooks[i];
+      var changed = !hook || !deps || depsChanged(hook.deps, deps);
+      if (!hook) hook = { cleanup: null, deps: undefined };
+      hook.deps = deps;
+      inst.hooks[i] = hook;
+      if (!changed) return;
+      effectQueue.push(function () {
+        if (typeof hook.cleanup === 'function') hook.cleanup();
+        var c = effect();
+        hook.cleanup = typeof c === 'function' ? c : null;
+      });
+    }
+
+    /**
+     * Monta la app en un contenedor (equivalente a ReactDOM.createRoot().render()).
+     * @param {VNode} vnode
+     * @param {HTMLElement} container
+     */
+    function render(vnode, container) {
+      container.textContent = '';
+      var inst = instantiate(vnode, container);
+      container.appendChild(inst.dom);
+      flushEffects();
+    }
+
+    /* ==========================================================================
+     * 2. LIBRERÍA DE COMPONENTES "HeroUI" (simulada)
+     * Se respeta la API pública de HeroUI: variant / color / size / radius,
+     * composición Card > CardBody > CardFooter y el hook useDisclosure().
+     * ========================================================================== */
+
+    /**
+     * Une clases ignorando valores vacíos.
+     * @param {...(string|false|null|undefined)} parts
+     * @returns {string}
+     */
+    function cx() {
+      return Array.prototype.slice.call(arguments).filter(Boolean).join(' ');
+    }
+
+    /**
+     * Ícono SVG genérico dibujado con paths (sin librerías externas).
+     * @param {{paths: string[], size?: number, stroke?: boolean, className?: string}} props
+     * @returns {VNode}
+     */
+    function Icon(props) {
+      var size = props.size || 22;
+      // No hace falta declarar xmlns: el elemento ya se crea con createElementNS.
+      var common = {
+        viewBox: '0 0 24 24',
+        width: size, height: size,
+        'aria-hidden': 'true',
+        focusable: 'false',
+        className: props.className || ''
+      };
+      if (props.stroke) {
+        common.fill = 'none';
+        common.stroke = 'currentColor';
+        common['stroke-width'] = '1.9';
+        common['stroke-linecap'] = 'round';
+        common['stroke-linejoin'] = 'round';
+      } else {
+        common.fill = 'currentColor';
+      }
+      return h('svg', common, props.paths.map(function (d, i) {
+        return h('path', { key: 'p' + i, d: d });
+      }));
+    }
+
+    /**
+     * @typedef {Object} ButtonProps
+     * @property {any} children
+     * @property {'primary'|'secondary'|'warning'|'danger'} [color]
+     * @property {'solid'|'bordered'|'light'|'flat'} [variant]
+     * @property {'sm'|'md'|'lg'} [size]
+     * @property {'a'|'button'} [as]
+     * @property {string} [href]
+     * @property {string} [target]
+     * @property {string} [rel]
+     * @property {() => void} [onPress]
+     * @property {VNode} [startContent]
+     * @property {VNode} [endContent]
+     * @property {string} [className]
+     * @property {string} [ariaLabel]
+     */
+
+    /**
+     * Botón con las variantes visuales de HeroUI.
+     * @param {ButtonProps} props
+     * @returns {VNode}
+     */
+    function Button(props) {
+      var color = props.color || 'primary';
+      var variant = props.variant || 'solid';
+      var size = props.size || 'md';
+      var cls = cx('hui-btn', 'hui-btn--' + color, variant !== 'solid' && 'hui-btn--' + variant,
+                   size !== 'md' && 'hui-btn--' + size, props.className);
+      var inner = [
+        props.startContent ? h('span', { className: 'hui-btn__icon', key: 'sc' }, props.startContent) : null,
+        h('span', { key: 'lb' }, props.children),
+        props.endContent ? h('span', { className: 'hui-btn__icon', key: 'ec' }, props.endContent) : null
+      ];
+      if (props.as === 'a') {
+        return h('a', {
+          className: cls, href: props.href, target: props.target, rel: props.rel,
+          'aria-label': props.ariaLabel, onClick: props.onPress
+        }, inner);
+      }
+      return h('button', {
+        className: cls, type: 'button', 'aria-label': props.ariaLabel, onClick: props.onPress
+      }, inner);
+    }
+
+    /**
+     * @param {{children: any, color?: 'violeta'|'rosa'|'amarillo'|'rojo'|'blanco', className?: string}} props
+     * @returns {VNode}
+     */
+    function Chip(props) {
+      var color = props.color || 'violeta';
+      return h('span', {
+        className: cx('hui-chip', color !== 'violeta' && 'hui-chip--' + color, props.className)
+      }, props.children);
+    }
+
+    /**
+     * @param {{children: any, isPressable?: boolean, isHoverable?: boolean, onPress?: () => void, className?: string, ariaLabel?: string}} props
+     * @returns {VNode}
+     */
+    function Card(props) {
+      var cls = cx('hui-card', props.isPressable && 'hui-card--pressable',
+                   (props.isHoverable && !props.isPressable) && 'hui-card--hover', props.className);
+      if (props.isPressable) {
+        return h('button', { className: cls, type: 'button', onClick: props.onPress, 'aria-label': props.ariaLabel }, props.children);
+      }
+      return h('article', { className: cls }, props.children);
+    }
+
+    /** @param {{children: any, className?: string}} props @returns {VNode} */
+    function CardBody(props) { return h('div', { className: cx('hui-card__body', props.className) }, props.children); }
+
+    /** @param {{children: any, className?: string}} props @returns {VNode} */
+    function CardFooter(props) { return h('div', { className: cx('hui-card__footer', props.className) }, props.children); }
+
+    /** @returns {VNode} */
+    function Divider() { return h('hr', { className: 'hui-divider' }); }
+
+    /**
+     * @typedef {Object} TabItem
+     * @property {string} key
+     * @property {string} title
+     */
+
+    /**
+     * @param {{items: TabItem[], selectedKey: string, onSelectionChange: (k: string) => void, ariaLabel: string}} props
+     * @returns {VNode}
+     */
+    function Tabs(props) {
+      return h('div', { className: 'hui-tabs', role: 'tablist', 'aria-label': props.ariaLabel },
+        props.items.map(function (it) {
+          var selected = it.key === props.selectedKey;
+          return h('button', {
+            key: it.key,
+            className: 'hui-tab',
+            type: 'button',
+            role: 'tab',
+            'aria-selected': selected ? 'true' : 'false',
+            onClick: function () { props.onSelectionChange(it.key); }
+          }, it.title);
+        })
+      );
+    }
+
+    /**
+     * Hook de HeroUI para manejar apertura/cierre de overlays.
+     * @returns {{isOpen: boolean, onOpen: () => void, onClose: () => void, onOpenChange: () => void}}
+     */
+    function useDisclosure() {
+      var st = useState(false);
+      var isOpen = st[0], set = st[1];
+      return {
+        isOpen: isOpen,
+        onOpen: function () { set(true); },
+        onClose: function () { set(false); },
+        onOpenChange: function () { set(function (v) { return !v; }); }
+      };
+    }
+
+    /**
+     * Modal accesible: cierra con Escape y con click en el backdrop,
+     * bloquea el scroll del fondo y devuelve el foco al cerrarse.
+     * @param {{isOpen: boolean, onClose: () => void, children: any, ariaLabel: string}} props
+     * @returns {VNode|null}
+     */
+    function Modal(props) {
+      var contentRef = useRef(null);
+
+      useEffect(function () {
+        if (!props.isOpen) return;
+        var lastFocused = document.activeElement;
+        document.body.classList.add('is-locked');
+
+        function onKey(e) {
+          if (e.key === 'Escape') { e.preventDefault(); props.onClose(); }
+        }
+        document.addEventListener('keydown', onKey);
+        if (contentRef.current) contentRef.current.focus();
+
+        return function () {
+          document.removeEventListener('keydown', onKey);
+          document.body.classList.remove('is-locked');
+          if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+        };
+      }, [props.isOpen]);
+
+      if (!props.isOpen) return null;
+
+      return h('div', { className: 'hui-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': props.ariaLabel },
+        h('div', { className: 'hui-modal__backdrop', onClick: props.onClose }),
+        h('div', { className: 'hui-modal__content', ref: contentRef, tabindex: '-1' },
+          h('button', {
+            className: 'hui-modal__close', type: 'button', 'aria-label': 'Cerrar', onClick: props.onClose
+          }, Icon({ paths: ['M6 6l12 12', 'M18 6L6 18'], stroke: true, size: 20 })),
+          props.children
+        )
+      );
+    }
+
+    /* ==========================================================================
+     * 3. DATOS — catálogo de razas y videos (archivos de /media)
+     * Los nombres de archivo llevan espacios y paréntesis, así que van
+     * codificados como URL para que funcionen también abriendo el archivo
+     * directamente con file://
+     * ========================================================================== */
+
+    /**
+     * @typedef {Object} MediaItem
+     * @property {string} id
+     * @property {'foto'|'video'} kind
+     * @property {string} src        Ruta al archivo dentro de /media
+     * @property {string} [poster]   Fotograma de portada (sólo videos)
+     * @property {string} name       Nombre de la raza / del clip
+     * @property {string} alias      Nombre alternativo o subtítulo
+     * @property {string[]} tags     Rasgos cortos para los chips
+     * @property {string} short      Descripción breve (tarjeta)
+     * @property {string} long       Descripción completa (modal)
+     */
+
+    var MEDIA_DIR = 'media/';
+
+    /** @type {MediaItem[]} */
+    var CATALOGO = [
+      {
+        id: 'silkie',
+        kind: 'foto',
+        src: MEDIA_DIR + 'WhatsApp%20Image%202026-07-22%20at%2018.23.51%20%283%29.jpeg',
+        name: 'Silkie',
+        alias: 'Sedosa · variedad perla',
+        tags: ['Plumas de seda', 'Muy mansa', 'Ideal con chicos'],
+        short: 'Sus plumas no tienen ganchos: al tacto son pura pelusa tibia.',
+        long: 'La Silkie es la raza con la que arrancó todo. Sus plumas no tienen las barbillas que se enganchan entre sí, así que en vez de plumaje tiene algo parecido a la seda o al pelo de un peluche. Tiene cinco dedos en cada pata, piel y huesos oscuros, y un carácter tan dulce que se deja alzar sin forcejear. Es la que recomiendo cuando en la casa hay chicos: aprende a comer de la mano en pocos días. Necesita un lugar seco, porque esas plumas tardan mucho en secarse.'
+      },
+      {
+        id: 'nagazaki-rizado',
+        kind: 'foto',
+        src: MEDIA_DIR + 'WhatsApp%20Image%202026-07-22%20at%2018.23.51.jpeg',
+        name: 'Nagazaki Rizado',
+        alias: 'Rizado japonés · negro tornasol',
+        tags: ['Plumaje rizado', 'Enana', 'Tranquila'],
+        short: 'Cada pluma le crece hacia afuera: parece despeinada por el viento.',
+        long: 'El gen rizado hace que cada pluma se curve hacia afuera en lugar de acostarse sobre el cuerpo. El resultado es esta silueta redonda e imposible que al sol se pone tornasolada en azul y verde. El Nagazaki es una raza enana de patas cortas y andar de peluche: ocupa poquísimo espacio, es curiosa y de las primeras en acercarse cuando entrás al parque. Como el plumaje rizado abriga menos, agradece un rincón techado y sin corrientes de aire en invierno.'
+      },
+      {
+        id: 'barbudito-gallo',
+        kind: 'foto',
+        src: MEDIA_DIR + 'WhatsApp%20Image%202026-07-22%20at%2018.23.51%20%281%29.jpeg',
+        name: 'Barbudito de Bélgica',
+        alias: 'Gallo · variedad mille fleur',
+        tags: ['Enana (bantam)', 'Barba y patillas', 'Guardián'],
+        short: 'Barba, patillas y un plumaje "mil flores" que no se repite en dos aves.',
+        long: 'Este señor es el guardián del parque. Tiene barba y patillas que le tapan media cara, cresta roja encendida y un plumaje moteado al que los criadores llaman "mille fleur": mil flores, porque cada pluma termina en una gotita clara sobre fondo caoba. El Barbudito de Bélgica es de las razas enanas más chicas que existen, así que funciona perfecto en patios reducidos. Cuida a sus gallinas y avisa antes que cualquier perro.'
+      },
+      {
+        id: 'barbudita-gallina',
+        kind: 'foto',
+        src: MEDIA_DIR + 'WhatsApp%20Image%202026-07-22%20at%2018.23.51%20%282%29.jpeg',
+        name: 'Barbudita de Bélgica',
+        alias: 'Gallina leonada moteada',
+        tags: ['Excelente madre', 'Huevos color crema', 'Muy compañera'],
+        short: 'Chiquita, moteada y con cara de estar preguntando algo.',
+        long: 'La hembra del Barbudito: leonada con motas blancas y negras, la barbita que le enmarca la cara y esa mirada curiosa que va de frente y sin miedo. Pone huevos chicos color crema y es una clueca excelente — si le dejás huevos abajo, los saca adelante sola y después cuida a los pollitos con una paciencia infinita. Perfecta para quien quiere empezar con pocas aves y mucho vínculo.'
+      },
+      {
+        id: 'holandesa',
+        kind: 'foto',
+        src: MEDIA_DIR + 'WhatsApp%20Image%202026-07-22%20at%2018.23.51%20%284%29.jpeg',
+        name: 'Holandesa Copetuda',
+        alias: 'Copete blanco sobre cuerpo negro',
+        tags: ['Copete enorme', 'Elegante', 'Huevitos disponibles'],
+        short: 'El copete le tapa los ojos: conviene hablarle antes de tocarla.',
+        long: 'La Holandesa es puro contraste: cuerpo negro azabache y un copete blanco enorme que parece un sombrero. Ese mismo copete le tapa la vista hacia arriba, y por eso siempre le hablo antes de acercarme: si la sorprendés, se asusta. Es elegante, liviana y muy activa. De ella y de las cruzas de casa salen los huevitos fértiles que tengo disponibles para incubar, mezclados entre las demás razas del parque. Un consejo: si el copete se le moja, secalo con una toalla, y en verano se lo podés recortar apenas para que vea mejor.'
+      },
+      {
+        id: 'video-silkie-parque',
+        kind: 'video',
+        src: MEDIA_DIR + 'WhatsApp%20Video%202026-07-22%20at%2018.23.50.mp4',
+        poster: 'assets/poster-video-1.jpg',
+        name: 'Silkie al sol',
+        alias: 'Video · el parque a la mañana',
+        tags: ['Suelta en el parque', 'Sol de la mañana'],
+        short: 'Una Silkie recorriendo el pasto, a su ritmo, sin apuro.',
+        long: 'Así arranca el día acá: las aves salen sueltas al parque, escarban entre el pasto y toman sol un rato largo. Ninguna vive encerrada — el gallinero es sólo para dormir y para ponerse a resguardo.'
+      },
+      {
+        id: 'video-barbuditos',
+        kind: 'video',
+        src: MEDIA_DIR + 'WhatsApp%20Video%202026-07-22%20at%2018.23.52.mp4',
+        poster: 'assets/poster-video-2.jpg',
+        name: 'Los Barbuditos picoteando',
+        alias: 'Video · hora de la merienda',
+        tags: ['Mille fleur', 'En grupo'],
+        short: 'El grupo de Barbuditos buscando entre el pasto lo que más les gusta.',
+        long: 'Los Barbuditos de Bélgica comiendo juntos. Son sociables entre ellos y con las otras razas: nunca tuve que separar a nadie. Comen balanceado, verdura de la quinta y todo bicho que encuentren en el pasto.'
+      },
+      {
+        id: 'video-silkie-blanca',
+        kind: 'video',
+        src: MEDIA_DIR + 'WhatsApp%20Video%202026-07-22%20at%2018.24.30.mp4',
+        poster: 'assets/poster-video-3.jpg',
+        name: 'Silkie Blanca',
+        alias: 'Video · retrato',
+        tags: ['Blanca', 'Pura pelusa'],
+        short: 'La Silkie blanca posando como si supiera que la están filmando.',
+        long: 'La variedad blanca de la Silkie, la más buscada. Se la ve entera: el copete redondo que le cae sobre los ojos, la cara azulada y ese cuerpo que parece un pompón. Cuando hay disponibilidad, sale con su hermana — no me gusta que se vayan solas.'
+      },
+      {
+        id: 'video-gallinero',
+        kind: 'video',
+        src: MEDIA_DIR + 'WhatsApp%20Video%202026-07-22%20at%2018.24.30%20%281%29.mp4',
+        poster: 'assets/poster-video-4.jpg',
+        name: 'La familia completa',
+        alias: 'Video · recorrida por el gallinero',
+        tags: ['Todas las razas', 'Cama de paja'],
+        short: 'Recorrida por el gallinero: Silkies, Holandesas y los Nagazakis.',
+        long: 'Una recorrida por el gallinero con todas las razas juntas sobre la cama de paja. Acá se ve cómo conviven: cada una tiene su lugar, su percha y su rutina. Este es el video que más me piden antes de venir a conocerlas.'
+      },
+      {
+        id: 'video-paduana',
+        kind: 'video',
+        src: MEDIA_DIR + 'WhatsApp%20Video%202026-07-22%20at%2018.24.30%20%282%29.mp4',
+        poster: 'assets/poster-video-5.jpg',
+        name: 'Paduana crema',
+        alias: 'Video · de cerca',
+        tags: ['Copete', 'Detalle de plumas'],
+        short: 'Una Paduana bien de cerca, para ver el detalle real del plumaje.',
+        long: 'Filmo así de cerca a propósito: quiero que se vea el plumaje real, sin filtros ni retoques. Cada ave que entrega la finca sale sana, desparasitada y con su plumaje en condiciones — prefiero mostrar de más antes que prometer de más.'
+      }
+    ];
+
+    var REDES = {
+      instagram: 'https://www.instagram.com/minifinca_tuluz/',
+      facebook: 'https://www.facebook.com/profile.php?id=100063607417883'
+    };
+
+    /* ==========================================================================
+     * 4. COMPONENTES DE LA PÁGINA
+     * ========================================================================== */
+
+    /**
+     * Hook propio: activa la animación de aparición al hacer scroll.
+     * Vuelve a observar cada vez que cambia `dep` (por ejemplo, el filtro).
+     * @param {any} dep
+     */
+    function useScrollReveal(dep) {
+      useEffect(function () {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var nodes = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.is-visible)'));
+
+        if (reduced || !('IntersectionObserver' in window)) {
+          nodes.forEach(function (n) { n.classList.add('is-visible'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+
+        nodes.forEach(function (n) { io.observe(n); });
+        return function () { io.disconnect(); };
+      }, [dep]);
+    }
+
+    /* ---- Íconos usados en la página ----------------------------------------- */
+    var ICONS = {
+      heart: ['M12 20.7l-1.5-1.35C5.1 14.5 2 11.7 2 8.3 2 5.6 4.1 3.5 6.8 3.5c1.6 0 3.1.75 4 1.95.9-1.2 2.4-1.95 4-1.95 2.7 0 4.8 2.1 4.8 4.8 0 3.4-3.1 6.2-8.5 11.05L12 20.7z'],
+      sparkle: ['M12 2.5l1.9 5.3 5.3 1.9-5.3 1.9L12 16.9l-1.9-5.3-5.3-1.9 5.3-1.9L12 2.5z', 'M18.5 15l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z'],
+      home: ['M3 10.5L12 3l9 7.5', 'M5.5 9.6V20h13V9.6', 'M9.8 20v-5.6h4.4V20'],
+      arrowDown: ['M12 4v14', 'M6 12.5l6 6 6-6'],
+      arrowLeft: ['M19 12H5', 'M11 18l-6-6 6-6'],
+      arrowRight: ['M5 12h14', 'M13 6l6 6-6 6'],
+      zoom: ['M11 4a7 7 0 100 14 7 7 0 000-14z', 'M20 20l-4-4'],
+      play: ['M8 5.2v13.6L19 12 8 5.2z'],
+      menu: ['M4 7h16', 'M4 12h16', 'M4 17h16'],
+      leaf: ['M4 20c8 1 14-4 15-15C11 4 4 9 4 20z', 'M4 20c3-4 6-6 10-8'],
+      shield: ['M12 3l7.5 3v5.4c0 4.4-3.1 8.3-7.5 9.6-4.4-1.3-7.5-5.2-7.5-9.6V6L12 3z', 'M9.2 12.2l2 2 3.6-3.9'],
+      instagram: ['M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.25.07 1.62.07 4.81s0 3.56-.07 4.81c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.62.07-4.85.07s-3.6 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.9 3.9 0 01-1.38-.9 3.9 3.9 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.56 2.2 15.19 2.2 12s0-3.56.07-4.81c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.44 2.21 8.8 2.2 12 2.2zm0 1.8c-3.14 0-3.5.01-4.74.07-.9.04-1.38.19-1.7.31-.43.17-.73.37-1.05.69-.32.32-.52.62-.69 1.05-.12.32-.27.8-.31 1.7C3.45 8.5 3.44 8.86 3.44 12s.01 3.5.07 4.74c.4.9.19 1.38.31 1.7.17.43.37.73.69 1.05.32.32.62.52 1.05.69.32.12.8.27 1.7.31 1.24.06 1.6.07 4.74.07s3.5-.01 4.74-.07c.9-.04 1.38-.19 1.7-.31.43-.17.73-.37 1.05-.69.32-.32.52-.62.69-1.05.12-.32.27-.8.31-1.7.06-1.24.07-1.6.07-4.74s-.01-3.5-.07-4.74c-.04-.9-.19-1.38-.31-1.7a2.8 2.8 0 00-.69-1.05 2.8 2.8 0 00-1.05-.69c-.32-.12-.8-.27-1.7-.31C15.5 4.01 15.14 4 12 4z', 'M12 7a5 5 0 110 10 5 5 0 010-10zm0 1.8a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4z', 'M17.3 5.5a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z'],
+      facebook: ['M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.63c-.29-.04-1.27-.13-2.41-.13-2.39 0-4.02 1.46-4.02 4.13V9.9H7.5V13h2.77v8h3.23z']
+    };
+
+    /**
+     * @param {{name: keyof typeof ICONS, size?: number, stroke?: boolean}} props
+     * @returns {VNode}
+     */
+    function Ico(props) {
+      return Icon({ paths: ICONS[props.name], size: props.size, stroke: props.stroke });
+    }
+
+    /* ---- Navbar -------------------------------------------------------------- */
+
+    var LINKS = [
+      { href: '#inicio', label: 'Inicio' },
+      { href: '#sobre-mi', label: 'Sobre mí' },
+      { href: '#galeria', label: 'Galería' },
+      { href: '#contacto', label: 'Contacto' }
+    ];
+
+    /** @returns {VNode} */
+    function Navbar() {
+      var openState = useState(false);
+      var isMenuOpen = openState[0], setMenuOpen = openState[1];
+      var scrolledState = useState(false);
+      var scrolled = scrolledState[0], setScrolled = scrolledState[1];
+
+      // Sombra en la barra apenas se scrollea
+      useEffect(function () {
+        function onScroll() { setScrolled(window.scrollY > 12); }
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return function () { window.removeEventListener('scroll', onScroll); };
+      }, []);
+
+      // Cierra el menú mobile si la pantalla se agranda
+      useEffect(function () {
+        function onResize() { if (window.innerWidth > 860) setMenuOpen(false); }
+        window.addEventListener('resize', onResize);
+        return function () { window.removeEventListener('resize', onResize); };
+      }, []);
+
+      return h('header', null,
+        h('nav', { className: cx('nav', scrolled && 'nav--scrolled'), 'aria-label': 'Navegación principal' },
+          h('div', { className: 'container nav__inner' },
+            h('a', { className: 'brand', href: '#inicio', 'aria-label': 'Mini Finca Tu Luz, ir al inicio' },
+              h('img', { className: 'brand__logo', src: 'assets/logo.png', alt: 'Logo de Mini Finca Tu Luz', width: '44', height: '44' }),
+              h('span', { className: 'brand__text' },
+                h('span', { className: 'brand__top' }, 'Mini Finca'),
+                h('span', { className: 'brand__name' }, '"Tu Luz"')
+              )
+            ),
+            h('div', { className: 'nav__links' },
+              LINKS.map(function (l) {
+                return h('a', { key: l.href, className: 'nav__link', href: l.href }, l.label);
+              }),
+              Button({
+                as: 'a', href: REDES.instagram, target: '_blank', rel: 'noopener noreferrer',
+                size: 'sm', color: 'primary', className: 'nav__cta',
+                startContent: Ico({ name: 'instagram', size: 17 }),
+                children: 'Escribime'
+              })
+            ),
+            h('button', {
+              className: 'nav__burger', type: 'button',
+              'aria-expanded': isMenuOpen ? 'true' : 'false',
+              'aria-label': isMenuOpen ? 'Cerrar menú' : 'Abrir menú',
+              onClick: function () { setMenuOpen(function (v) { return !v; }); }
+            }, Ico({ name: isMenuOpen ? 'menu' : 'menu', size: 22, stroke: true }))
+          )
+        ),
+        isMenuOpen ? h('div', { className: 'nav__mobile' },
+          LINKS.map(function (l) {
+            return h('a', {
+              key: l.href, href: l.href,
+              onClick: function () { setMenuOpen(false); }
+            }, l.label);
+          })
+        ) : null
+      );
+    }
+
+    /* ---- Hero ---------------------------------------------------------------- */
+
+    /** @returns {VNode} */
+    function Hero() {
+      return h('section', { className: 'hero', id: 'inicio' },
+        h('span', { className: 'hero__blob hero__blob--1', 'aria-hidden': 'true' }),
+        h('span', { className: 'hero__blob hero__blob--2', 'aria-hidden': 'true' }),
+        h('div', { className: 'container hero__grid' },
+
+          // --- Columna de texto ---
+          h('div', { className: 'reveal' },
+            h('span', { className: 'eyebrow' }, Ico({ name: 'sparkle', size: 15 }), 'Criadero familiar de razas exóticas'),
+            h('h1', { className: 'hero__title' },
+              h('small', null, 'Mini Finca'),
+              h('span', { className: 'grad' }, '"Tu Luz"')
+            ),
+            h('p', { className: 'hero__claim' },
+              'Acá no vendemos gallinas: ', h('strong', null, 'les buscamos familia'),
+              '. Cada una nace, crece y se cría con nombre propio, y sólo se va cuando sé que del otro lado hay alguien que la va a cuidar como la cuidé yo.'
+            ),
+            h('div', { className: 'hero__actions' },
+              Button({
+                color: 'primary', size: 'lg',
+                onPress: function () {
+                  var el = document.getElementById('galeria');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                },
+                endContent: Ico({ name: 'arrowDown', size: 18, stroke: true }),
+                children: 'Conocé a las gallinas'
+              }),
+              Button({
+                variant: 'bordered', color: 'secondary', size: 'lg',
+                onPress: function () {
+                  var el = document.getElementById('sobre-mi');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                },
+                startContent: Ico({ name: 'heart', size: 18 }),
+                children: 'Mi historia'
+              })
+            ),
+            h('div', { className: 'hero__chips' },
+              Chip({ color: 'rosa', children: 'Silkies' }),
+              Chip({ color: 'violeta', children: 'Nagazakis rizados' }),
+              Chip({ color: 'amarillo', children: 'Holandesas' }),
+              Chip({ color: 'rojo', children: 'Paduanas' }),
+              Chip({ color: 'violeta', children: 'Barbuditos de Bélgica' }),
+              Chip({ color: 'blanco', children: 'Huevos fértiles' })
+            )
+          ),
+
+          // --- Collage de fotos ---
+          h('div', { className: 'hero__art reveal' },
+            h('img', {
+              className: 'hero__seal', src: 'assets/logo.png',
+              alt: 'Sello de Mini Finca Tu Luz', width: '96', height: '96'
+            }),
+            h('img', {
+              className: 'hero__photo',
+              src: CATALOGO[2].src,
+              alt: 'Gallo Barbudito de Bélgica de la finca, de frente',
+              loading: 'eager', decoding: 'async'
+            }),
+            h('img', {
+              className: 'hero__photo--back',
+              src: CATALOGO[0].src,
+              alt: 'Gallina Silkie color perla',
+              loading: 'lazy', decoding: 'async'
+            })
+          )
+        )
+      );
+    }
+
+    /* ---- Franja de valores ---------------------------------------------------- */
+
+    var VALORES = [
+      { icon: 'heart',  title: 'Criadas con amor', text: 'Salen sueltas todos los días, tienen nombre y las conozco de memoria. El vínculo no es un extra: es el punto de partida.' },
+      { icon: 'leaf',   title: 'Razas poco comunes', text: 'Silkies, Nagazakis rizados, Holandesas, Paduanas y Barbuditos de Bélgica. Aves de porte chico, mansas y perfectas para patios y jardines.' },
+      { icon: 'shield', title: 'Te acompaño después', text: 'Se van sanas, desparasitadas y con instrucciones. Y si después surge una duda, escribime: la puerta queda abierta.' }
+    ];
+
+    /** @returns {VNode} */
+    function Valores() {
+      return h('section', { className: 'section', style: { paddingTop: '0' } },
+        h('div', { className: 'container values' },
+          VALORES.map(function (v) {
+            return h('div', { key: v.title, className: 'reveal' },
+              Card({
+                isHoverable: true,
+                className: 'value',
+                children: [
+                  h('div', { className: 'value__icon', key: 'i' }, Ico({ name: v.icon, size: 26, stroke: v.icon !== 'heart' })),
+                  h('h3', { key: 't' }, v.title),
+                  h('p', { key: 'p' }, v.text)
+                ]
+              })
+            );
+          })
+        )
+      );
+    }
+
+    /* ---- Sobre mí ------------------------------------------------------------- */
+
+    /** @returns {VNode} */
+    function SobreMi() {
+      return h('section', { className: 'section about', id: 'sobre-mi' },
+        h('div', { className: 'container about__grid' },
+          h('figure', { className: 'about__figure reveal' },
+            h('img', {
+              className: 'about__img',
+              src: CATALOGO[0].src,
+              alt: 'Gallina Silkie color perla, una de las primeras de la finca',
+              loading: 'lazy', decoding: 'async'
+            }),
+            h('figcaption', { className: 'about__badge' },
+              h('span', null, '♥'), 'Criadas una por una'
+            )
+          ),
+          h('div', { className: 'reveal' },
+            h('span', { className: 'eyebrow' }, Ico({ name: 'heart', size: 14 }), 'Sobre mí'),
+            h('h2', { className: 'title' }, 'Detrás de la finca hay ', h('span', { className: 'grad' }, 'una historia simple')),
+            h('p', { className: 'about__text', style: { marginTop: '18px' } },
+              'Soy Evangelina, y Mini Finca "Tu Luz" nació en el fondo de mi casa casi sin querer: empecé con dos Silkies, me enamoré de la raza y de a poco el parque se fue llenando de plumas de todos los colores.'
+            ),
+            h('p', { className: 'about__text' },
+              'Con los años entendí que lo mío no era producir, sino cuidar. Cada ave que nace acá crece suelta, con sol, pasto y compañía. Las conozco por su carácter: cuál es la curiosa, cuál la tímida, cuál se sube sola a upa.'
+            ),
+            h('p', { className: 'about__text' },
+              'Por eso, cuando alguien viene a buscar una, charlamos primero. Quiero saber a dónde va, con quién va a vivir y si tiene un lugar seguro para dormir. No es desconfianza: es cariño.'
+            ),
+            h('blockquote', { className: 'about__quote' },
+              '"No entrego animales: presento familias. Y eso, para mí, vale más que cualquier venta."'
+            ),
+            h('p', { className: 'about__sign' },
+              h('small', null, 'Con cariño,'),
+              'Evangelina Gómez'
+            )
+          )
+        )
+      );
+    }
+
+    /* ---- Galería -------------------------------------------------------------- */
+
+    /** @type {TabItem[]} */
+    var FILTROS = [
+      { key: 'todas', title: 'Todo' },
+      { key: 'foto',  title: 'Las razas' },
+      { key: 'video', title: 'Videos' }
+    ];
+
+    /**
+     * Tarjeta de la galería. Muestra la portada, el nombre de la raza,
+     * su descripción corta y los rasgos como chips.
+     * @param {{item: MediaItem, onOpen: (id: string) => void}} props
+     * @returns {VNode}
+     */
+    function GalleryCard(props) {
+      var item = props.item;
+      var esVideo = item.kind === 'video';
+      var portada = esVideo ? (item.poster || '') : item.src;
+
+      return Card({
+        isPressable: true,
+        ariaLabel: 'Ver ' + item.name + ' en grande',
+        onPress: function () { props.onOpen(item.id); },
+        children: [
+          h('div', { className: 'g-card__media', key: 'media' },
+            h('img', {
+              className: 'g-card__img',
+              src: portada,
+              alt: esVideo ? ('Portada del video: ' + item.name) : (item.name + ' — ' + item.short),
+              loading: 'lazy', decoding: 'async'
+            }),
+            h('span', { className: 'g-card__veil', 'aria-hidden': 'true' }),
+            h('span', { className: 'g-card__tag' },
+              Chip({ color: esVideo ? 'rojo' : 'blanco', children: esVideo ? 'Video' : 'Raza' })
+            ),
+            esVideo
+              ? h('span', { className: 'g-card__play', 'aria-hidden': 'true' }, h('span', null, Ico({ name: 'play', size: 24 })))
+              : h('span', { className: 'g-card__zoom', 'aria-hidden': 'true' }, Ico({ name: 'zoom', size: 19, stroke: true }))
+          ),
+          CardBody({
+            key: 'body',
+            children: [
+              h('h3', { className: 'g-card__name', key: 'n' }, item.name),
+              h('p', { className: 'g-card__alias', key: 'a' }, item.alias),
+              h('p', { className: 'g-card__desc', key: 'd' }, item.short)
+            ]
+          }),
+          CardFooter({
+            key: 'foot',
+            children: h('div', { className: 'g-card__chips' },
+              item.tags.map(function (t, i) {
+                return Chip({ key: t, color: i === 0 ? 'rosa' : (i === 1 ? 'violeta' : 'amarillo'), children: t });
+              })
+            )
+          })
+        ]
+      });
+    }
+
+    /**
+     * Contenido del modal: media grande + ficha completa + navegación.
+     * @param {{item: MediaItem, index: number, total: number, onPrev: () => void, onNext: () => void}} props
+     * @returns {VNode}
+     */
+    function Lightbox(props) {
+      var item = props.item;
+      var videoRef = useRef(null);
+
+      // Intenta reproducir el video al abrirlo (si el navegador lo bloquea,
+      // el usuario simplemente aprieta play: no rompe nada).
+      useEffect(function () {
+        if (item.kind !== 'video' || !videoRef.current) return;
+        var p = videoRef.current.play();
+        if (p && typeof p.catch === 'function') p.catch(function () { /* autoplay bloqueado */ });
+      }, [item.id]);
+
+      // Flechas del teclado para moverse entre elementos
+      useEffect(function () {
+        function onKey(e) {
+          if (e.key === 'ArrowRight') props.onNext();
+          if (e.key === 'ArrowLeft') props.onPrev();
+        }
+        document.addEventListener('keydown', onKey);
+        return function () { document.removeEventListener('keydown', onKey); };
+      }, [item.id]);
+
+      return h('div', { className: 'lb' },
+        h('div', { className: 'lb__media' },
+          item.kind === 'video'
+            ? h('video', {
+                key: 'v-' + item.id,
+                ref: videoRef,
+                src: item.src,
+                poster: item.poster,
+                controls: true,
+                playsinline: true,
+                preload: 'metadata',
+                'aria-label': item.name
+              })
+            : h('img', { key: 'i-' + item.id, src: item.src, alt: item.name + ' — ' + item.short })
+        ),
+        h('div', { className: 'lb__info' },
+          h('p', { className: 'lb__alias' }, item.alias),
+          h('h3', { className: 'lb__name' }, item.name),
+          h('p', { className: 'lb__desc' }, item.long),
+          h('div', { className: 'lb__chips' },
+            item.tags.map(function (t, i) {
+              return Chip({ key: t, color: i === 0 ? 'rosa' : (i === 1 ? 'violeta' : 'amarillo'), children: t });
+            })
+          ),
+          Divider(),
+          h('div', { className: 'lb__nav' },
+            Button({
+              variant: 'light', size: 'sm', color: 'secondary',
+              onPress: props.onPrev, ariaLabel: 'Anterior',
+              startContent: Ico({ name: 'arrowLeft', size: 17, stroke: true }),
+              children: 'Anterior'
+            }),
+            h('span', { className: 'lb__counter' }, (props.index + 1) + ' / ' + props.total),
+            Button({
+              variant: 'light', size: 'sm', color: 'secondary',
+              onPress: props.onNext, ariaLabel: 'Siguiente',
+              endContent: Ico({ name: 'arrowRight', size: 17, stroke: true }),
+              children: 'Siguiente'
+            })
+          ),
+          Button({
+            as: 'a', href: REDES.instagram, target: '_blank', rel: 'noopener noreferrer',
+            color: 'primary', className: 'lb__cta',
+            startContent: Ico({ name: 'instagram', size: 18 }),
+            children: 'Consultar disponibilidad'
+          })
+        )
+      );
+    }
+
+    /**
+     * Sección Galería: filtros + grilla + modal.
+     * @returns {VNode}
+     */
+    function Galeria() {
+      var filtroState = useState('todas');
+      var filtro = filtroState[0], setFiltro = filtroState[1];
+      var abiertoState = useState(/** @type {string|null} */ (null));
+      var abiertoId = abiertoState[0], setAbiertoId = abiertoState[1];
+
+      // Lista visible según el filtro elegido
+      var visibles = useMemo(function () {
+        return filtro === 'todas' ? CATALOGO : CATALOGO.filter(function (m) { return m.kind === filtro; });
+      }, [filtro]);
+
+      // Re-observa las tarjetas nuevas cada vez que cambia el filtro
+      useScrollReveal(filtro);
+
+      var indice = visibles.findIndex(function (m) { return m.id === abiertoId; });
+      var actual = indice >= 0 ? visibles[indice] : null;
+
+      /** @param {number} delta */
+      function mover(delta) {
+        if (!visibles.length || indice < 0) return;
+        var next = (indice + delta + visibles.length) % visibles.length;
+        setAbiertoId(visibles[next].id);
+      }
+
+      return h('section', { className: 'section', id: 'galeria' },
+        h('div', { className: 'container' },
+          h('div', { className: 'section__head reveal' },
+            h('span', { className: 'eyebrow' }, Ico({ name: 'sparkle', size: 15 }), 'Galería'),
+            h('h2', { className: 'title' }, 'Conocé a ', h('span', { className: 'grad' }, 'las gallinas')),
+            h('p', { className: 'lead' },
+              'Tocá cualquier tarjeta para verla en grande y leer la descripción de su raza: cómo es su carácter, qué cuidados necesita y qué hace especial a cada una.'
+            )
+          ),
+
+          h('div', { className: 'gallery__filters reveal' },
+            Tabs({
+              items: FILTROS,
+              selectedKey: filtro,
+              ariaLabel: 'Filtrar la galería',
+              onSelectionChange: setFiltro
+            })
+          ),
+
+          h('div', { className: 'gallery__grid' },
+            visibles.map(function (item) {
+              // La `key` mantiene identidad entre filtros: el DOM no se recrea de más
+              return h('div', { key: item.id, className: 'reveal' },
+                GalleryCard({ item: item, onOpen: setAbiertoId })
+              );
+            })
+          )
+        ),
+
+        // Modal / lightbox
+        Modal({
+          isOpen: !!actual,
+          onClose: function () { setAbiertoId(null); },
+          ariaLabel: actual ? actual.name : 'Detalle',
+          children: actual
+            ? Lightbox({
+                item: actual,
+                index: indice,
+                total: visibles.length,
+                onPrev: function () { mover(-1); },
+                onNext: function () { mover(1); }
+              })
+            : null
+        })
+      );
+    }
+
+    /* ---- Footer --------------------------------------------------------------- */
+
+    /** @returns {VNode} */
+    function Footer() {
+      return h('footer', { className: 'footer', id: 'contacto' },
+        h('div', { className: 'container footer__inner' },
+          h('div', { className: 'footer__grid' },
+
+            h('div', null,
+              h('img', {
+                className: 'footer__logo', src: 'assets/logo.png',
+                alt: 'Logo de Mini Finca Tu Luz', width: '76', height: '76'
+              }),
+              h('p', { className: 'footer__name' }, 'Mini Finca "Tu Luz"'),
+              h('p', { className: 'footer__text' },
+                'Gallinas de razas exóticas criadas en familia. Escribime por redes: te cuento qué hay disponible, te mando fotos actualizadas y coordinamos una visita para que las conozcas antes de decidir.'
+              )
+            ),
+
+            h('div', null,
+              h('p', { className: 'footer__socialTitle' }, 'Seguinos y Escribime'),
+              h('div', { className: 'footer__social' },
+                h('a', {
+                  className: 'social social--ig',
+                  href: REDES.instagram, target: '_blank', rel: 'noopener noreferrer',
+                  'aria-label': 'Instagram de Mini Finca Tu Luz (se abre en una pestaña nueva)'
+                },
+                  h('span', { className: 'social__icon' }, Ico({ name: 'instagram', size: 21 })),
+                  h('span', null, 'Instagram', h('small', null, '@minifinca_tuluz'))
+                ),
+                h('a', {
+                  className: 'social social--fb',
+                  href: REDES.facebook, target: '_blank', rel: 'noopener noreferrer',
+                  'aria-label': 'Facebook de Mini Finca Tu Luz (se abre en una pestaña nueva)'
+                },
+                  h('span', { className: 'social__icon' }, Ico({ name: 'facebook', size: 21 })),
+                  h('span', null, 'Facebook', h('small', null, 'Mini Finca Tu Luz'))
+                )
+              )
+            )
+          ),
+
+          h('div', { className: 'footer__bottom' },
+            h('span', null, '© ' + new Date().getFullYear() + ' Mini Finca "Tu Luz" — Todos los derechos reservados.'),
+            h('span', null, 'Hecho con ', h('span', { className: 'footer__heart' }, '♥'), ' para las que buscan familia.')
+          )
+        )
+      );
+    }
+
+    /* ---- App ------------------------------------------------------------------ */
+
+    /** @returns {VNode} */
+    function App() {
+      useScrollReveal('app');
+      return h('div', { className: 'app' },
+        Navbar(),
+        h('main', null,
+          Hero(),
+          Valores(),
+          SobreMi(),
+          Galeria()
+        ),
+        Footer()
+      );
+    }
+
+    /* ==========================================================================
+     * 5. MONTAJE
+     * ========================================================================== */
+    render(h(App, null), /** @type {HTMLElement} */ (document.getElementById('root')));
+  })();
+  </script>
+</body>
 </html>
