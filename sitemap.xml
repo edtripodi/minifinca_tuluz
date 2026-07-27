@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap de Mini Finca "Tu Luz".
+  Una sola URL, pero con las extensiones de imagen y de video de Google: así
+  las fotos de cada raza y los cinco clips pueden aparecer en Google Imágenes
+  y en los resultados de video, que es de donde más visitas llegan en un sitio
+  como este.
+  Alta manual en: Google Search Console → Sitemaps.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+
+  <url>
+    <loc>https://edtripodi.github.io/minifinca_tuluz/</loc>
+    <lastmod>2026-07-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+
+    <!-- Fotos de las razas -->
+    <image:image>
+      <image:loc>https://edtripodi.github.io/minifinca_tuluz/media/silkie-sedosa-perla.jpg</image:loc>
+      <image:title>Gallina Silkie, variedad perla</image:title>
+      <image:caption>Gallina Silkie de color perla: sus plumas no tienen ganchos, al tacto son pura pelusa tibia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://edtripodi.github.io/minifinca_tuluz/media/nagazaki-rizado-negro-tornasol.jpg</image:loc>
+      <image:title>Gallina Nagazaki rizada, negro tornasol</image:title>
+      <image:caption>Cada pluma le crece hacia afuera y al sol se pone tornasolada en azul y verde.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://edtripodi.github.io/minifinca_tuluz/media/barbudito-belgica-gallo-mille-fleur.jpg</image:loc>
+      <image:title>Gallo Barbudito de Bélgica, variedad mille fleur</image:title>
+      <image:caption>Gallo Barbudito de Bélgica con barba, patillas y plumaje mille fleur.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://edtripodi.github.io/minifinca_tuluz/media/barbudita-belgica-gallina-leonada.jpg</image:loc>
+      <image:title>Gallina Barbudita de Bélgica, leonada moteada</image:title>
+      <image:caption>Leonada con motas blancas y negras: excelente madre y clueca.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://edtripodi.github.io/minifinca_tuluz/media/holandesa-copetuda-copete-blanco.jpg</image:loc>
+      <image:title>Gallina Holandesa copetuda, copete blanco sobre cuerpo negro</image:title>
+      <image:caption>Cuerpo negro azabache y un copete blanco enorme que parece un sombrero.</image:caption>
+    </image:image>
+
+    <!-- Videos -->
+    <video:video>
+      <video:thumbnail_loc>https://edtripodi.github.io/minifinca_tuluz/assets/poster-silkie-al-sol.jpg</video:thumbnail_loc>
+      <video:title>Silkie al sol en el parque</video:title>
+      <video:description>Una gallina Silkie recorriendo el pasto a su ritmo. Las aves salen sueltas al parque todas las mañanas: el gallinero es sólo para dormir.</video:description>
+      <video:content_loc>https://edtripodi.github.io/minifinca_tuluz/media/silkie-al-sol-en-el-parque.mp4</video:content_loc>
+      <video:publication_date>2026-07-22</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://edtripodi.github.io/minifinca_tuluz/assets/poster-barbuditos-picoteando.jpg</video:thumbnail_loc>
+      <video:title>Los Barbuditos de Bélgica picoteando</video:title>
+      <video:description>El grupo de Barbuditos de Bélgica comiendo juntos entre el pasto. Son sociables entre ellos y con las otras razas.</video:description>
+      <video:content_loc>https://edtripodi.github.io/minifinca_tuluz/media/barbuditos-belgica-picoteando.mp4</video:content_loc>
+      <video:publication_date>2026-07-22</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://edtripodi.github.io/minifinca_tuluz/assets/poster-silkie-blanca.jpg</video:thumbnail_loc>
+      <video:title>Silkie blanca — retrato</video:title>
+      <video:description>La variedad blanca de la Silkie: el copete redondo que le cae sobre los ojos, la cara azulada y un cuerpo que parece un pompón.</video:description>
+      <video:content_loc>https://edtripodi.github.io/minifinca_tuluz/media/silkie-blanca-retrato.mp4</video:content_loc>
+      <video:publication_date>2026-07-22</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://edtripodi.github.io/minifinca_tuluz/assets/poster-gallinero.jpg</video:thumbnail_loc>
+      <video:title>Recorrida por el gallinero: todas las razas</video:title>
+      <video:description>Silkies, Holandesas y Nagazakis conviviendo sobre la cama de paja, cada una con su percha y su rutina.</video:description>
+      <video:content_loc>https://edtripodi.github.io/minifinca_tuluz/media/gallinero-todas-las-razas.mp4</video:content_loc>
+      <video:publication_date>2026-07-22</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://edtripodi.github.io/minifinca_tuluz/assets/poster-paduana-crema.jpg</video:thumbnail_loc>
+      <video:title>Paduana crema, de cerca</video:title>
+      <video:description>Una gallina Paduana crema filmada de cerca, para ver el detalle real del plumaje sin filtros ni retoques.</video:description>
+      <video:content_loc>https://edtripodi.github.io/minifinca_tuluz/media/paduana-crema-de-cerca.mp4</video:content_loc>
+      <video:publication_date>2026-07-22</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+</urlset>

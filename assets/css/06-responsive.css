@@ -1,0 +1,79 @@
+/* ============================================================================
+ * 06 · RESPONSIVE + PREFERENCIAS DEL SISTEMA
+ * ----------------------------------------------------------------------------
+ * Va último a propósito: al compartir especificidad con las reglas de 03-05,
+ * el orden de la cascada es lo que hace que estas sobrescriban a aquellas.
+ * Mover este archivo de lugar en el <head> rompe el diseño responsivo.
+ *
+ * Breakpoints: 1024px (tablet) · 860px (celular grande) · 560px (celular).
+ * ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 54px; }
+  .hero__art { max-width: 460px; margin-inline: auto; }
+  .about__grid { grid-template-columns: 1fr; gap: 46px; }
+  .about__figure { max-width: 420px; }
+  .lb { grid-template-columns: 1fr; }
+  .lb__media img, .lb__media video { max-height: 46vh; }
+  .lb__info { padding: 26px 26px 24px; }
+  .footer__grid { grid-template-columns: 1fr; gap: 34px; }
+}
+
+@media (max-width: 860px) {
+  .nav__links { display: none; }         /* se reemplaza por el menú hamburguesa */
+  .nav__burger { display: grid; }
+  .values { grid-template-columns: 1fr; }
+  .section { padding: 68px 0; }
+  .section--flush-top { padding-top: 0; }
+
+  /**
+   * Sin JavaScript no hay hamburguesa que abrir, así que esconder también los
+   * enlaces dejaría al visitante sin ninguna navegación. En ese caso la barra
+   * crece y los enlaces se acomodan en dos filas. Sólo afecta al camino sin JS.
+   */
+  .no-js .nav { height: auto; padding-block: 10px; }
+  .no-js .nav__inner { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .no-js .nav__links { display: flex; flex-wrap: wrap; justify-content: center; }
+}
+
+@media (max-width: 560px) {
+  :root { --nav-h: 66px; }
+  .container { padding-inline: 16px; }
+  .section { padding: 56px 0; }
+  .section--flush-top { padding-top: 0; }
+  .hero { padding: 40px 0 66px; }
+  .hero__actions .hui-btn { width: 100%; }
+  .hero__seal { width: 72px; height: 72px; top: -16px; left: -10px; }
+  .hero__photo { border-width: 6px; }
+  .gallery__grid { grid-template-columns: 1fr; gap: 20px; }
+  .about__badge { right: 50%; transform: translateX(50%); bottom: -22px; }
+  .section__head { margin-bottom: 38px; }
+  .hui-modal { padding: 10px; }
+  .hui-modal__content { max-height: 94vh; border-radius: var(--r-lg); }
+  .lb__name { font-size: 1.6rem; }
+  .footer__bottom { justify-content: center; text-align: center; }
+}
+
+/* Cuando el visitante pide menos movimiento, apagamos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+ * IMPRESIÓN
+ * Sin fondos ni cromo: sólo el contenido, que es lo que se quiere en papel.
+ * ========================================================================== */
+@media print {
+  .nav, .nav__mobile, .hero__blob, .gallery__filters,
+  .hui-modal, .skip-link, .hui-card__trigger { display: none !important; }
+  body { background: #fff; color: #000; }
+  .footer { background: none; color: #000; }
+  .g-card__long { display: block !important; }
+  .hui-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}

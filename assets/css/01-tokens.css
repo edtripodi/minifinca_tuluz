@@ -1,0 +1,69 @@
+/* ============================================================================
+ * 01 · TOKENS
+ * ----------------------------------------------------------------------------
+ * Única fuente de verdad del lenguaje visual: color, radios, sombras,
+ * tipografía, layout y curvas de animación.
+ *
+ * Regla: ningún otro archivo declara un color, un radio o una sombra en crudo.
+ * Si hace falta un valor nuevo, se agrega acá primero.
+ *
+ * Paleta: rosa + violeta + blanco + amarillo, con rojo/coral como color de
+ * ACENTO (el corazón del logo).
+ * ========================================================================== */
+
+:root {
+  /* --- Color ------------------------------------------------------------- */
+  --rosa-50:  #fff5fa;
+  --rosa-100: #ffe4f1;
+  --rosa-200: #fbcfe8;
+  --rosa-400: #f472b6;
+  --rosa-500: #ec4899;
+  --rosa-600: #db2777;
+
+  --violeta-50:  #f6f3ff;
+  --violeta-100: #ede9fe;
+  --violeta-300: #c4b5fd;
+  --violeta-500: #8b5cf6;
+  --violeta-600: #7c3aed;
+  --violeta-900: #3b2a5e;
+
+  --amarillo-100: #fef6d6;
+  --amarillo-300: #fde047;
+  --amarillo-400: #facc15;
+  --amarillo-600: #d69e00;
+
+  --rojo-400: #fb7185;   /* acento suave  */
+  --rojo-500: #ef4444;   /* acento fuerte */
+  --rojo-600: #e11d48;   /* acento hover  */
+
+  --blanco:   #ffffff;
+  --tinta:    #2e2340;   /* violeta casi negro: texto principal */
+  --tinta-60: #6b6178;   /* texto secundario */
+  --linea:    rgba(139, 92, 246, .14);
+
+  /* --- Radios (bordes redondeados) --------------------------------------- */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 34px;
+  --r-full: 999px;
+
+  /* --- Sombras suaves, teñidas de violeta/rosa --------------------------- */
+  --sh-xs: 0 1px 2px rgba(46, 35, 64, .06);
+  --sh-sm: 0 4px 14px -6px rgba(124, 58, 237, .22);
+  --sh-md: 0 12px 30px -12px rgba(124, 58, 237, .30);
+  --sh-lg: 0 26px 60px -22px rgba(124, 58, 237, .38);
+  --sh-rosa: 0 16px 34px -14px rgba(236, 72, 153, .55);
+
+  /* --- Tipografía (sin dependencias externas: cero requests de fuentes) --- */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* --- Layout ------------------------------------------------------------ */
+  --nav-h: 74px;
+  --max-w: 1180px;
+
+  /* --- Curvas de animación ----------------------------------------------- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-soft: cubic-bezier(.4, 0, .2, 1);
+}

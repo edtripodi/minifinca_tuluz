@@ -1,0 +1,17 @@
+# ============================================================================
+# Mini Finca "Tu Luz"
+# ----------------------------------------------------------------------------
+# OJO con GitHub Pages: los buscadores sólo leen el robots.txt que está en la
+# RAÍZ del dominio. Como el sitio se publica en un subdirectorio de proyecto
+# (edtripodi.github.io/minifinca_tuluz/), este archivo queda en
+# .../minifinca_tuluz/robots.txt y NO se lee. No molesta y pasa a valer solo
+# el día que el sitio se mude a un dominio propio.
+#
+# Mientras tanto, lo que sí funciona es dar de alta el sitemap a mano en
+# Google Search Console y en Bing Webmaster Tools.
+# ============================================================================
+
+User-agent: *
+Allow: /
+
+Sitemap: https://edtripodi.github.io/minifinca_tuluz/sitemap.xml
